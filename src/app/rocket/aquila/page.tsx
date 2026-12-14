@@ -37,12 +37,12 @@ const gates: Gate[] = [
 ];
 
 const testCampaign = [
-  { test: "Hydrostatic proof test", purpose: "Pressure vessels and feed lines held at 1.5× maximum expected operating pressure.", target: "Before cold flow" },
-  { test: "Cold flow", purpose: "Nitrogen and water through the feed system and injector to check valves, flow rates and instrumentation.", target: "Jan 2027" },
-  { test: "Valve and injector characterization", purpose: "Servo-actuated ball valve sweeps to set the mixture ratio and characterize the pintle injector.", target: "With cold flow" },
-  { test: "Igniter testing", purpose: "The cartridge igniter qualified before the first engine start.", target: "Before hot fire" },
-  { test: "Hot fire", purpose: "Full-duration hot fire of Altair on the new SFTS thrust stand.", target: "Feb 2027" },
-  { test: "Integrated hot fire", purpose: "Altair fired with the flight tanks and feed system.", target: "Mar 2027" },
+  { test: "Hydrostatic Proof Test", purpose: "Pressure vessels and feed lines held at 1.5× maximum expected operating pressure.", target: "Before cold flow" },
+  { test: "Cold Flow", purpose: "Nitrogen and water through the feed system and injector to check valves, flow rates and instrumentation.", target: "Jan 2027" },
+  { test: "Valve and Injector Characterization", purpose: "Servo-actuated ball valve sweeps to set the mixture ratio and characterize the pintle injector.", target: "With cold flow" },
+  { test: "Igniter Testing", purpose: "The cartridge igniter qualified before the first engine start.", target: "Before hot fire" },
+  { test: "Hot Fire", purpose: "Full-duration hot fire of Altair on the new SFTS thrust stand.", target: "Feb 2027" },
+  { test: "Integrated Hot Fire", purpose: "Altair fired with the flight tanks and feed system.", target: "Mar 2027" },
   { test: "Flight", purpose: "Albatross launch at Friends of Amateur Rocketry (FAR) in the Mojave Desert, California.", target: "Apr 2027" },
 ];
 

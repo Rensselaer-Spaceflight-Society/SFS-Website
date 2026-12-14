@@ -21,12 +21,12 @@ const heroReadouts = [
 ];
 
 const testLog = [
-  { date: "Jan 2025", event: "Design report first drafted", result: "Complete" },
-  { date: "2025", event: "Engine and test stand built", result: "Complete" },
-  { date: "Fall 2025", event: "Cold-flow campaign", result: "Complete" },
-  { date: "Spring 2026", event: "First hot-fire attempt, field site", result: "Attempted" },
-  { date: "Nov 2026", event: "Cold-flow check before the next hot fire", result: "Complete" },
-  { date: "Early 2027", event: "Second hot-fire attempt", result: "Planned" },
+  { date: "Jan 2025", event: "Design Report First Drafted", result: "Complete" },
+  { date: "2025", event: "Engine and Test Stand Built", result: "Complete" },
+  { date: "Fall 2025", event: "Cold-Flow Campaign", result: "Complete" },
+  { date: "Spring 2026", event: "First Hot-Fire Attempt, Field Site", result: "Attempted" },
+  { date: "Nov 2026", event: "Cold-Flow Check Before the Next Hot Fire", result: "Complete" },
+  { date: "Early 2027", event: "Second Hot-Fire Attempt", result: "Planned" },
 ];
 
 // The cold-flow video lives in public/rocket/reliant/ (or set embedUrl to a YouTube or Google Drive embed link
