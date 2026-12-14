@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
   MotionValue,
   motion,
@@ -20,6 +20,10 @@ const SUBNAV_HEIGHT = 57;
 // The smallest gap a pinned stage keeps above and below its content. The stage centres its content,
 // so any spare height is shared evenly around it.
 const PINNED_MIN_PADDING = 16;
+
+// Screens a scene can pin on: at least 768 by 541, just above the short variant. A scene laid out for phones and short
+// windows as well (the Altair walkthrough) passes its own query.
+const PIN_SCREENS = '(min-width: 768px) and (min-height: 541px)';
 
 // Where an in-page link to a scene lands, as a share of its pinned stretch
 const ANCHOR_AT = 0.85;
@@ -51,7 +55,8 @@ const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1);
 // real layout. The server has no layout, so it falls back to a normal effect.
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-// static: before hydration, or when the reader prefers reduced motion. Everything shows in its final state.
+// static: before hydration, or when the reader prefers reduced motion (unless they ask a scene to play anyway).
+// Everything shows in its final state.
 // pinned: the stage holds still on screen while scrolling moves the scene's progress along.
 // reveal: phones and short screens, or a stage too tall to fit. Items animate once as they scroll into view.
 type SceneMode = 'static' | 'pinned' | 'reveal';
@@ -62,10 +67,19 @@ type SceneState = {
   progress: MotionValue<number>;
   // The same value, eased with a spring, for effects that follow the scroll continuously
   smooth: MotionValue<number>;
+  // Whether the reader asked this scene to move although they prefer reduced motion, and how they ask
+  playingAnyway: boolean;
+  playAnyway: () => void;
 };
 
 const settled = motionValue(1);
-const SceneContext = createContext<SceneState>({ mode: 'static', progress: settled, smooth: settled });
+const SceneContext = createContext<SceneState>({
+  mode: 'static',
+  progress: settled,
+  smooth: settled,
+  playingAnyway: false,
+  playAnyway: () => {},
+});
 
 export const SceneProvider = SceneContext.Provider;
 export const useScene = () => useContext(SceneContext);
@@ -171,6 +185,13 @@ function scheduleRestore() {
   restoring = true;
   window.clearTimeout(restoreTimer);
   restoreTimer = window.setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(restore)), 200);
+}
+
+// For a move the reader asked for (a scene they just set playing): any place waiting to be put back is dropped
+function cancelRestore() {
+  window.clearTimeout(restoreTimer);
+  restoring = false;
+  pendingArrival = null;
 }
 
 // Scrolling by hand while a restore is pending wins: the reader's new position becomes the place.
@@ -365,7 +386,7 @@ function useSubnavHeight() {
 }
 
 // Picks the scene mode and tracks scroll progress. `measure` returns the height the stage needs to show
-// everything at once; the scene only pins on screens at least 768 by 541 (just above the short variant) where that height fits.
+// everything at once; the scene only pins on `screens` (by default PIN_SCREENS) where that height fits.
 // Progress moves by 1 per `length` screen heights; the pinned stretch lasts `stretch` screen heights.
 export function useSceneSetup(
   wrapperRef: React.RefObject<HTMLElement | null>,
@@ -373,9 +394,14 @@ export function useSceneSetup(
   measure: () => number | null,
   top: number,
   length = 1,
-  stretch = length
+  stretch = length,
+  screens = PIN_SCREENS
 ) {
   const [mode, setMode] = useState<SceneMode>('static');
+  // A reader who prefers reduced motion can still ask for one scene to move (its "Play anyway"), for this visit
+  const [playingAnyway, setPlayingAnyway] = useState(false);
+  const playingRef = useRef(false);
+  const updateRef = useRef<() => void>(() => {});
   const measureRef = useRef(measure);
   measureRef.current = measure;
   const topRef = useRef(top);
@@ -390,9 +416,9 @@ export function useSceneSetup(
   useIsoLayoutEffect(() => {
     prepareArrival();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const roomy = window.matchMedia('(min-width: 768px) and (min-height: 541px)');
+    const roomy = window.matchMedia(screens);
     const update = () => {
-      if (reduce.matches) {
+      if (reduce.matches && !playingRef.current) {
         setMode('static');
         return;
       }
@@ -400,6 +426,7 @@ export function useSceneSetup(
       const fits = needed !== null && needed <= stageHeight() - top;
       setMode(roomy.matches && fits ? 'pinned' : 'reveal');
     };
+    updateRef.current = update;
     update();
     const observer = new ResizeObserver(update);
     observeRefs.forEach((ref) => ref.current && observer.observe(ref.current));
@@ -413,7 +440,16 @@ export function useSceneSetup(
       reduce.removeEventListener('change', update);
     };
     // observeRefs is a fresh array each render, but the refs inside it are stable, so it stays out of the deps
-  }, [top]);
+  }, [top, screens]);
+
+  const playAnyway = useCallback(() => {
+    playingRef.current = true;
+    setPlayingAnyway(true);
+  }, []);
+  // Measured once the scene's content has re-rendered for playing (a live stage in place of stills, say)
+  useIsoLayoutEffect(() => {
+    if (playingAnyway) updateRef.current();
+  }, [playingAnyway]);
 
   useEffect(() => {
     if (!wrapperRef.current) return;
@@ -489,7 +525,7 @@ export function useSceneSetup(
     window.dispatchEvent(new Event('resize'));
   }, [mode, stack]);
 
-  return { mode, progress, smooth, reveal, exit, stack };
+  return { mode, progress, smooth, reveal, exit, stack, playingAnyway, playAnyway };
 }
 
 // True once the scene's progress reaches `at`. Outside a pinned scene it is always true.
@@ -533,12 +569,14 @@ type Props = {
   transition?: SceneTransition;
   // The name shown during the handover (in large type on the slate). By default the scene's first heading.
   label?: string;
+  // Screens the scene may pin on, as a media query. By default PIN_SCREENS.
+  screens?: string;
   children: React.ReactNode;
 };
 
 // A page section whose content holds still on screen while it animates into place. Next to another
 // pinned scene it opens over that one's stage instead of scrolling in, so the screen stays put.
-export default function RxpiScene({ id, length = 1, until, anchor, className = '', padded = true, decor, transition, label, children }: Props) {
+export default function RxpiScene({ id, length = 1, until, anchor, className = '', padded = true, decor, transition, label, screens, children }: Props) {
   const wrapperRef = useRef<HTMLElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const top = useSubnavHeight();
@@ -551,7 +589,8 @@ export default function RxpiScene({ id, length = 1, until, anchor, className = '
     () => (contentRef.current ? contentRef.current.offsetHeight + (padded ? 2 * PINNED_MIN_PADDING : 0) : null),
     top,
     paced,
-    stretch
+    stretch,
+    screens
   );
   const pinned = scene.mode === 'pinned';
   const into = pinned && scene.stack.into ? SCENE_HANDOVER : 0;
@@ -573,6 +612,16 @@ export default function RxpiScene({ id, length = 1, until, anchor, className = '
     jumped.current = true;
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
   }, [pinned, id]);
+
+  // "Play anyway" lands where a link to the scene would, once it has pinned. Pinning grew the section, and the place
+  // kept from its unpinned layout would put the reader partway through.
+  const played = useRef(false);
+  useEffect(() => {
+    if (!pinned || !scene.playingAnyway || played.current) return;
+    played.current = true;
+    cancelRestore();
+    requestAnimationFrame(() => (id ? document.getElementById(id) : wrapperRef.current)?.scrollIntoView({ block: 'start' }));
+  }, [pinned, scene.playingAnyway, id]);
 
   return (
     <SceneProvider value={scene}>

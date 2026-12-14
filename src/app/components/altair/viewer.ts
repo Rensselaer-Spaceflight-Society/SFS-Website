@@ -89,6 +89,11 @@ const SWEEP_TO = 135;
 // The timeline's camera poses are framed for a stage this wide for its height. A wider stage just shows more paper
 // at the sides; a narrower one (a tablet held upright) widens the view so the whole engine still fits across.
 const DESIGN_ASPECT = 2.2;
+// A stage narrower than this is a phone's. Its drawing buffer stops at PHONE_RATIO device pixels per CSS pixel rather
+// than 2 (a phone's screen has 3), which draws about three quarters of the pixels, so the walkthrough keeps up with a
+// flick of the thumb and goes easier on the battery.
+const PHONE_WIDTH = 768;
+const PHONE_RATIO = 1.75;
 // Outline width in CSS pixels, a little heavier than the 1 pixel edge lines, as a drawing's contours are
 const OUTLINE_PX = 1.4;
 // The contour round each cut face and the section hatching, in CSS pixels: a drawing's thick and thin lines.
@@ -1785,7 +1790,7 @@ export async function createAltairViewer(canvas: HTMLCanvasElement, modelUrl: st
       width = Math.max(1, nextWidth);
       height = Math.max(1, nextHeight);
       // Cap the drawing buffer at about 4.2 million pixels so 4K screens don't pay for every device pixel
-      ratio = Math.min(dpr, maxRatio, Math.sqrt(4_200_000 / (width * height)));
+      ratio = Math.min(dpr, maxRatio, width < PHONE_WIDTH ? PHONE_RATIO : 2, Math.sqrt(4_200_000 / (width * height)));
       renderer.setPixelRatio(ratio);
       renderer.setSize(width, height, false);
       uniforms.uHatch.value = ratio;

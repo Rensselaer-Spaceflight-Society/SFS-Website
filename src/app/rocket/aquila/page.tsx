@@ -13,7 +13,7 @@ import RxpiSpecTable from "../../components/RxpiSpecTable";
 import RxpiGallery from "../../components/RxpiGallery";
 import RxpiDocument from "../../components/RxpiDocument";
 import RxpiSponsorCta from "../../components/RxpiSponsorCta";
-import RxpiAltairSection from "../../components/RxpiAltairSection";
+import RxpiAltairSection, { ALTAIR_SCREENS } from "../../components/RxpiAltairSection";
 import { LAST_BEAT, LINK_AT } from "../../components/altair/timeline";
 import RxpiFooter from "../../components/RxpiFooter";
 
@@ -338,21 +338,19 @@ export default function Aquila() {
 
         {/* The page's one long scroll moment: the real Altair CAD drawn, turned to metal, taken apart and sectioned.
             Screens that can't pin it get the same story in still figures. */}
-        <RxpiScene id="altair" length={2.4} until={LAST_BEAT} anchor={LINK_AT} transition="slate" label="Engine" className="bg-rxpi-paper">
+        <RxpiScene
+          id="altair"
+          length={2.4}
+          until={LAST_BEAT}
+          anchor={LINK_AT}
+          transition="slate"
+          label="Engine"
+          screens={ALTAIR_SCREENS}
+          className="bg-rxpi-paper"
+        >
           <RxpiAltairSection
-            header={
-              <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
-                <RxpiSceneItem at={-0.5}>
-                  <h2 className="text-balance text-rx-h2 font-semibold tracking-[-0.02em] text-rxpi-ink">RPU-2 Altair</h2>
-                </RxpiSceneItem>
-                <RxpiSceneItem at={-0.42}>
-                  <p className="max-w-[42rem] text-pretty text-rx-lead text-rxpi-muted">
-                    Ethanol runs through 90 helical channels in the printed chamber wall before it reaches the copper pintle injector, and a film
-                    of fuel cools the inner wall. An additive in the fuel lays down a thermal barrier coating while the engine runs.
-                  </p>
-                </RxpiSceneItem>
-              </div>
-            }
+            title="RPU-2 Altair"
+            lead="Ethanol runs through 90 helical channels in the printed chamber wall before it reaches the copper pintle injector, and a film of fuel cools the inner wall. An additive in the fuel lays down a thermal barrier coating while the engine runs."
           />
         </RxpiScene>
 

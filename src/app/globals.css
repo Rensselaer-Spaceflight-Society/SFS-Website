@@ -97,9 +97,9 @@
 /* Laptop-height windows where pinned scroll scenes need to tighten up to fit (e.g. 1366x768 once browser bars are subtracted) */
 @custom-variant compact (@media (min-width: 768px) and (min-height: 541px) and (max-height: 760px));
 
-/* Screens where scroll scenes pin (RxpiScene's own size test) with motion allowed. The Altair section lays out
-   its live stage for these from the first paint, before its scripts have run. */
-@custom-variant pinnable (@media (min-width: 768px) and (min-height: 541px) and (prefers-reduced-motion: no-preference));
+/* Screens where the Altair walkthrough runs (ALTAIR_SCREENS, phones held upright included) with motion allowed. The
+   Altair section lays out its live stage for these from the first paint, before its scripts have run. */
+@custom-variant pinnable (@media (min-height: 440px) and (prefers-reduced-motion: no-preference));
 
 /* A pinned stage has to fit on screen, so the largest steps also follow the screen height, and laptop-height
    windows go back to the tighter scale */
