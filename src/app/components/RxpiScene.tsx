@@ -33,9 +33,14 @@ export const SCENE_HANDOVER = 0.55;
 // without retiming each scene
 export const SCENE_PACE = 0.75;
 
-// Scenes without a numbered section label take these handovers in turn; numbered ones get the slate
+// The stage's handover styles at rest, for a scene that isn't pinned. Leaving the style prop out instead would keep
+// whatever framer-motion last wrote, so a scene that stops pinning mid-visit (a window made shorter, say) could stay
+// clipped out of sight.
+const FLAT_STAGE = { clipPath: 'none', pointerEvents: 'auto' } as const;
+const FLAT_INNER = { scale: 1, y: 0 } as const;
+
+// Scenes that don't name a transition take these handovers in turn
 const HANDOVER_CYCLE: SceneTransition[] = ['plotter', 'aperture', 'columns', 'shutter'];
-const NUMBERED_LABEL = /^\d{2} · \S/;
 
 // index: the scene's place among the scenes around it, which picks its default handover
 type Stack = { into: boolean; out: boolean; index: number };
@@ -123,6 +128,12 @@ function capture() {
 
 function restore() {
   restoring = false;
+  // A place the page arrived with goes back once every scene has its mode and stack
+  if (pendingArrival) {
+    goTo(pendingArrival);
+    pendingArrival = null;
+    return capture();
+  }
   const s = saved;
   if (!s || (s.kind === 'scene' && !s.entry.el.isConnected)) return capture();
   let y: number;
@@ -171,6 +182,7 @@ function onReaderInput(event: Event) {
   if (event instanceof KeyboardEvent && (event.ctrlKey || event.metaKey || event.altKey || !SCROLL_KEYS.has(event.key))) return;
   window.clearTimeout(restoreTimer);
   restoring = false;
+  pendingArrival = null;
   capture();
 }
 
@@ -211,6 +223,7 @@ function register(entry: Entry) {
       detach = null;
       window.clearTimeout(saveTimer);
       if (!restoring) saved = null;
+      pendingArrival = null;
       placeRestored = false;
       mountedPath = null;
     }
@@ -226,6 +239,8 @@ let arrivalPlace: Place | null = null;
 let popPlace: Place | null = null;
 let arrivalPrepared = false;
 let placeRestored = false;
+// The place being put back, waiting for the layout to settle
+let pendingArrival: Place | null = null;
 // The page whose scenes are mounted right now, so a Back to one of its own hash entries restores nothing
 let mountedPath: string | null = null;
 
@@ -305,14 +320,17 @@ function prepareArrival() {
   );
 }
 
-// Called when a page's scenes first get their modes. Returns whether a place was put back.
+// Called when a page's scenes first get their modes. Returns whether there is a place to put back.
 function arrive() {
   const place = arrivalPlace ?? popPlace;
   arrivalPlace = null;
   popPlace = null;
   if (!place || place.path !== trimPath(window.location.pathname)) return false;
-  goTo(place);
+  // The other scenes switch modes and stack in this same pass, which moves the page above the place by up to
+  // thousands of pixels, so it goes back once the layout has settled (see restore)
+  pendingArrival = place;
   placeRestored = true;
+  scheduleRestore();
   return true;
 }
 
@@ -347,7 +365,7 @@ function useSubnavHeight() {
 }
 
 // Picks the scene mode and tracks scroll progress. `measure` returns the height the stage needs to show
-// everything at once; the scene only pins on screens at least 768 by 600 where that height fits.
+// everything at once; the scene only pins on screens at least 768 by 541 (just above the short variant) where that height fits.
 // Progress moves by 1 per `length` screen heights; the pinned stretch lasts `stretch` screen heights.
 export function useSceneSetup(
   wrapperRef: React.RefObject<HTMLElement | null>,
@@ -372,7 +390,7 @@ export function useSceneSetup(
   useIsoLayoutEffect(() => {
     prepareArrival();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const roomy = window.matchMedia('(min-width: 768px) and (min-height: 600px)');
+    const roomy = window.matchMedia('(min-width: 768px) and (min-height: 541px)');
     const update = () => {
       if (reduce.matches) {
         setMode('static');
@@ -482,7 +500,9 @@ export function useSceneVisible(at: number) {
   useEffect(() => {
     setReached(progress.get() >= at);
   }, [progress, at, mode]);
-  useMotionValueEvent(progress, 'change', (value) => setReached(value >= at));
+  // Progress can change while the scene itself renders (framer-motion settles combined values during render), so
+  // the state update waits for that render to finish
+  useMotionValueEvent(progress, 'change', (value) => queueMicrotask(() => setReached(value >= at)));
 
   return mode !== 'pinned' || reached;
 }
@@ -501,21 +521,24 @@ type Props = {
   length?: number;
   // Progress at which the last beat lands. The pinned stretch then ends a short hold later instead of at 1.
   until?: number;
+  // Progress at which an in-page link to the scene lands. By default, near the end of the pinned stretch, where
+  // the content has fallen into place.
+  anchor?: number;
   className?: string;
   padded?: boolean;
   // Absolutely positioned decoration (crosshairs, background images) that stays on the stage
   decor?: React.ReactNode;
-  // How this stage opens when it follows another pinned scene. By default a scene with a numbered section
-  // label ("02 · Team") gets the slate and the others take turns.
+  // How this stage opens when it follows another pinned scene. By default scenes take turns through the cycle;
+  // the red slate is for the start of a major section.
   transition?: SceneTransition;
-  // The name shown during the handover. By default the numbered label, else the scene's first heading.
+  // The name shown during the handover (in large type on the slate). By default the scene's first heading.
   label?: string;
   children: React.ReactNode;
 };
 
 // A page section whose content holds still on screen while it animates into place. Next to another
 // pinned scene it opens over that one's stage instead of scrolling in, so the screen stays put.
-export default function RxpiScene({ id, length = 1, until, className = '', padded = true, decor, transition, label, children }: Props) {
+export default function RxpiScene({ id, length = 1, until, anchor, className = '', padded = true, decor, transition, label, children }: Props) {
   const wrapperRef = useRef<HTMLElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const top = useSubnavHeight();
@@ -533,21 +556,14 @@ export default function RxpiScene({ id, length = 1, until, className = '', padde
   const pinned = scene.mode === 'pinned';
   const into = pinned && scene.stack.into ? SCENE_HANDOVER : 0;
   const out = pinned && scene.stack.out ? SCENE_HANDOVER : 0;
-  const [found, setFound] = useState<{ label?: string; numbered: boolean }>({ numbered: false });
-  const kind = transition ?? (found.numbered ? 'slate' : HANDOVER_CYCLE[scene.stack.index % HANDOVER_CYCLE.length]);
+  const [found, setFound] = useState<string | undefined>(undefined);
+  const kind = transition ?? HANDOVER_CYCLE[scene.stack.index % HANDOVER_CYCLE.length];
   const stage = useStageMotion(scene, kind);
   const jumped = useRef(false);
 
-  // Read the handover's name from the content: its numbered section label, else its first heading
+  // Without a label, the handover is named after the scene's first heading
   useEffect(() => {
-    const content = contentRef.current;
-    if (!content) return;
-    const numbered = Array.from(content.querySelectorAll('p, span')).find((el) => NUMBERED_LABEL.test(el.textContent?.trim() ?? ''));
-    const heading = content.querySelector('h2, h3');
-    setFound({
-      label: (numbered ?? heading)?.textContent?.trim().replace(/\s+/g, ' '),
-      numbered: numbered !== undefined,
-    });
+    setFound(contentRef.current?.querySelector('h2, h3')?.textContent?.trim().replace(/\s+/g, ' '));
   }, []);
 
   // Links that arrive with this scene's hash land where its content has already fallen into place,
@@ -580,7 +596,7 @@ export default function RxpiScene({ id, length = 1, until, className = '', padde
             id={id}
             className="pointer-events-none absolute left-0 h-px w-px"
             style={{
-              top: `${(into + stretch * ANCHOR_AT) * 100}svh`,
+              top: `${(into + (anchor === undefined ? stretch * ANCHOR_AT : clamp01(anchor) * paced)) * 100}svh`,
               // The page's scroll-padding-top (4.5rem) would stop short; land on the stage top instead
               scrollMarginTop: 'calc(var(--rx-subnav) - 4.5rem)',
             }}
@@ -588,8 +604,8 @@ export default function RxpiScene({ id, length = 1, until, className = '', padde
           />
         )}
         <div className={pinned ? 'sticky top-[var(--rx-subnav)] h-[calc(100svh-var(--rx-subnav))]' : 'contents'}>
-          <motion.div className={pinned ? `relative h-full overflow-hidden ${className}` : 'relative'} style={pinned ? stage.stage : undefined}>
-            <motion.div className={pinned ? 'relative flex h-full flex-col justify-center' : 'relative'} style={pinned ? stage.inner : undefined}>
+          <motion.div className={pinned ? `relative h-full overflow-hidden ${className}` : 'relative'} style={pinned ? stage.stage : FLAT_STAGE}>
+            <motion.div className={pinned ? 'relative flex h-full flex-col justify-center' : 'relative'} style={pinned ? stage.inner : FLAT_INNER}>
               {decor}
               <div className={padded ? (pinned ? 'py-4' : 'py-[clamp(4rem,9vw,8rem)]') : ''}>
                 <div ref={contentRef} className="relative">
@@ -599,7 +615,7 @@ export default function RxpiScene({ id, length = 1, until, className = '', padde
             </motion.div>
             {pinned && <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: stage.shade }} />}
           </motion.div>
-          {pinned && scene.stack.into && <RxpiHandover reveal={scene.reveal} kind={kind} label={label ?? found.label} />}
+          {pinned && scene.stack.into && <RxpiHandover reveal={scene.reveal} kind={kind} label={label ?? found} />}
         </div>
       </section>
     </SceneProvider>

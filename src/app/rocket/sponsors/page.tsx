@@ -1,7 +1,7 @@
 'use client'
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Download, Mail, Plus } from "lucide-react";
+import { Download, Mail, Plus } from "lucide-react";
 import RxpiHero from "../../components/RxpiHero";
 import RxpiSubnav from "../../components/RxpiSubnav";
 import RxpiButton from "../../components/RxpiButton";
@@ -10,7 +10,6 @@ import RxpiSceneItem from "../../components/RxpiSceneItem";
 import RxpiReadouts from "../../components/RxpiReadouts";
 import RxpiSectionHeader from "../../components/RxpiSectionHeader";
 import RxpiCallouts from "../../components/RxpiCallouts";
-import RxpiCrosshairs from "../../components/RxpiCrosshairs";
 import RxpiFooter from "../../components/RxpiFooter";
 
 const sponsorEmail = "rpi.spaceflight@gmail.com";
@@ -65,7 +64,6 @@ const budget = [
 ];
 
 const budgetTotal = budget.reduce((sum, line) => sum + line.cost, 0);
-const budgetMax = Math.max(...budget.map((line) => line.cost));
 const formatUsd = (value: number) => `$${value.toLocaleString("en-US")}`;
 const mailto = (subject: string) => `mailto:${sponsorEmail}?subject=${encodeURIComponent(subject)}`;
 
@@ -79,21 +77,21 @@ const heroReadouts = [
 const tiers = [
   {
     name: "Scarlet",
-    subtitle: "Alumni and small business support",
+    subtitle: "Alumni and Small Business Support",
     amount: "$500–$1,000",
     support: "Donation",
     band: "bg-[linear-gradient(135deg,#5e000d,#b3001a_50%,#5e000d)] text-white",
   },
   {
     name: "Titanium",
-    subtitle: "Component sponsorship",
+    subtitle: "Component Sponsorship",
     amount: "$1,000–$5,000",
     support: "Donation or material",
     band: "bg-[linear-gradient(135deg,#9aa0a7,#d5d9dd_50%,#9aa0a7)] text-rxpi-ink",
   },
   {
     name: "Inconel",
-    subtitle: "Industry partnership",
+    subtitle: "Industry Partnership",
     amount: "Over $5,000",
     support: "Donation or material",
     band: "bg-[linear-gradient(135deg,#a8977a,#e0d3b0_50%,#a8977a)] text-rxpi-ink",
@@ -113,7 +111,7 @@ const tierBenefits: { benefit: string; values: TierValue[] }[] = [
     benefit: "Name or logo on Albatross",
     values: [false, true, { cell: "Prominent name or logo placement", full: "Prominent name or logo placement on Albatross" }],
   },
-  { benefit: "Sponsorship post on our LinkedIn page", values: [true, true, false] },
+  { benefit: "Sponsorship post on our LinkedIn page", values: [true, true, true] },
   { benefit: "Spotlight posts on our social media", values: [false, false, true] },
   { benefit: "Invitations to Project Aquila design reviews", values: [false, false, true] },
   { benefit: "Direct recruiting access", values: [false, false, true] },
@@ -129,7 +127,7 @@ const tierRowAt = (row: number) => row * 0.06;
 // One sponsor on the wall: its logo comes up out of focus with a light passing across it, a red rule draws
 // in under it, then its name and contribution. The plate itself stays put so the hairlines between plates
 // never show as a block.
-function SponsorPlate({ supporter, index, at }: { supporter: (typeof supporters)[number]; index: number; at: number }) {
+function SponsorPlate({ supporter, at }: { supporter: (typeof supporters)[number]; at: number }) {
   return (
     <a
       href={supporter.href}
@@ -137,15 +135,8 @@ function SponsorPlate({ supporter, index, at }: { supporter: (typeof supporters)
       rel="noopener noreferrer"
       className="group relative flex min-h-[15rem] flex-col bg-rxpi-night-raised p-6 transition-colors duration-150 hover:bg-rxpi-night focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rxpi-red sm:p-8 lg:min-h-[24rem] snug:min-h-[20rem] snug:p-6 compact:min-h-[14rem] compact:p-5"
     >
-      <RxpiSceneItem at={at} from="fade" className="flex items-center justify-between font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-night-muted">
-        <span className="flex items-center gap-2">
-          <span className="h-2 w-2 flex-none bg-rxpi-red" aria-hidden />
-          Sponsor {String(index + 1).padStart(2, "0")}
-        </span>
-        <ArrowUpRight className="h-4 w-4 flex-none transition-colors duration-150 group-hover:text-rxpi-night-fg" aria-hidden />
-      </RxpiSceneItem>
       <div className="relative flex flex-1 items-center justify-center overflow-hidden py-5 compact:py-2">
-        <RxpiSceneItem at={at + 0.04} from="scale" className="flex h-full w-full items-center justify-center">
+        <RxpiSceneItem at={at} from="scale" className="flex h-full w-full items-center justify-center">
           {supporter.logo ? (
             <Image
               src={supporter.logo}
@@ -160,7 +151,7 @@ function SponsorPlate({ supporter, index, at }: { supporter: (typeof supporters)
             </span>
           )}
         </RxpiSceneItem>
-        <RxpiSceneItem as="span" at={at + 0.04} from="fade" className="pointer-events-none absolute inset-0">
+        <RxpiSceneItem as="span" at={at} from="fade" className="pointer-events-none absolute inset-0">
           {(shown) => (
             <motion.span
               aria-hidden
@@ -172,11 +163,11 @@ function SponsorPlate({ supporter, index, at }: { supporter: (typeof supporters)
           )}
         </RxpiSceneItem>
       </div>
-      <RxpiSceneItem at={at + 0.08} from="grow" className="h-[2px] origin-left bg-rxpi-red" />
+      <RxpiSceneItem at={at + 0.05} from="grow" className="h-[2px] origin-left bg-rxpi-red" />
       {/* Held to the same height in every plate so the red rules line up across the row */}
-      <RxpiSceneItem at={at + 0.1} from="fade" className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 lg:min-h-[4.75rem] compact:mt-3">
+      <RxpiSceneItem at={at + 0.07} from="fade" className="mt-4 lg:min-h-[4.75rem] compact:mt-3">
         <p className="text-base font-semibold sm:text-lg">{supporter.name}</p>
-        <p className="font-plex-mono text-xs uppercase tracking-[0.12em] text-rxpi-night-muted">{supporter.contribution}</p>
+        <p className="mt-1 text-sm text-rxpi-night-muted">{supporter.contribution}</p>
       </RxpiSceneItem>
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
@@ -275,7 +266,7 @@ export default function Sponsors() {
             </div>
           }
         >
-          <RxpiButton href="#tiers" tone="dark" icon={ArrowDown} block>
+          <RxpiButton href="#tiers" tone="dark" block>
             See sponsorship tiers
           </RxpiButton>
           <RxpiButton href={sponsorshipPackage} variant="secondary" tone="dark" icon={Download} download block>
@@ -283,20 +274,13 @@ export default function Sponsors() {
           </RxpiButton>
         </RxpiHero>
 
-        <RxpiScene id="supporters" length={1} until={0.55} className="bg-rxpi-night text-rxpi-night-fg" decor={<RxpiCrosshairs />}>
+        <RxpiScene id="supporters" length={1} until={0.55} transition="slate" label="Our Sponsors" className="bg-rxpi-night text-rxpi-night-fg">
           <div className="rx-container">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <RxpiSectionHeader tone="dark" sceneAt={-0.75} label="01 · Current sponsors" title="Thank you to our sponsors" />
-              <RxpiSceneItem at={-0.45} from="fade" className="flex-none">
-                <p className="font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-night-muted sm:text-[13px]">
-                  {supporters.length} organizations support RXPI
-                </p>
-              </RxpiSceneItem>
-            </div>
+            <RxpiSectionHeader tone="dark" sceneAt={-0.75} title="Thank You to Our Sponsors" />
 
             <div className="mt-10 grid gap-px border border-rxpi-night-line bg-rxpi-night-line md:grid-cols-2 lg:grid-cols-4 snug:mt-8 compact:mt-6">
               {supporters.map((supporter, i) => (
-                <SponsorPlate key={supporter.name} supporter={supporter} index={i} at={-0.32 + i * 0.14} />
+                <SponsorPlate key={supporter.name} supporter={supporter} at={-0.32 + i * 0.14} />
               ))}
             </div>
 
@@ -306,8 +290,8 @@ export default function Sponsors() {
               className="group flex items-center justify-between gap-6 border border-t-0 border-rxpi-night-line bg-rxpi-red px-6 py-5 text-white transition-colors duration-150 hover:bg-rxpi-red-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white sm:px-8 compact:py-3"
             >
               <RxpiSceneItem at={0.3} from="left" className="min-w-0">
-                <p className="text-lg font-semibold sm:text-xl">Put your logo on this wall</p>
-                <p className="mt-1 font-plex-mono text-xs uppercase tracking-[0.14em] text-white/80">2026–27 sponsorship tiers from $500</p>
+                <p className="text-lg font-semibold sm:text-xl">Put Your Logo on This Wall</p>
+                <p className="mt-1 text-sm text-white/90">2026–27 sponsorship tiers start at $500.</p>
               </RxpiSceneItem>
               <RxpiSceneItem as="span" at={0.36} from="pop" className="flex h-11 w-11 flex-none items-center justify-center border border-white/60 sm:h-12 sm:w-12">
                 <Plus className="h-6 w-6" aria-hidden />
@@ -318,11 +302,11 @@ export default function Sponsors() {
 
         {/* Larger screens: the ruled table stays put while the tier bands rise in and the benefits fill in row by row.
             The heading sits in its empty top-left corner and the lead in the bottom-left one, so links to #tiers land on the filled table. */}
-        <RxpiScene id="tiers" length={1} until={0.6} className="bg-rxpi-paper">
+        <RxpiScene id="tiers" length={1} until={0.6} transition="slate" label="Sponsorship Tiers" className="bg-rxpi-paper">
           <div className="rx-container">
             {/* Phones get the heading, the lead and one card per tier */}
             <div className="md:hidden">
-              <RxpiSectionHeader sceneAt={-0.55} label="02 · Sponsorship tiers" title="2026–27 sponsorship tiers" />
+              <RxpiSectionHeader sceneAt={-0.55} title="2026–27 Sponsorship Tiers" />
               <RxpiSceneItem at={-0.4}>
                 <p className="mt-5 max-w-[42rem] text-pretty text-rx-lead text-rxpi-muted">{tiersLead}</p>
               </RxpiSceneItem>
@@ -332,14 +316,12 @@ export default function Sponsors() {
                   <RxpiSceneItem key={tier.name} at={-0.3 + i * 0.1}>
                     <div className="border border-rxpi-line bg-rxpi-raised">
                       <div className={`px-5 py-4 ${tier.band}`}>
-                        <h3 className="font-plex-mono text-base font-semibold uppercase tracking-[0.16em]">{tier.name}</h3>
+                        <h3 className="text-lg font-semibold">{tier.name}</h3>
                         <p className="mt-1 text-sm leading-snug opacity-90">{tier.subtitle}</p>
                         <p className="mt-4 font-plex-mono text-[1.75rem] font-medium leading-none tracking-[-0.02em] tabular-nums">{tier.amount}</p>
                       </div>
                       <div className="px-5 pb-5">
-                        <p className="border-b border-rxpi-line py-3 font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-muted">
-                          {tier.support}
-                        </p>
+                        <p className="border-b border-rxpi-line py-3 text-sm text-rxpi-muted">{tier.support}</p>
                         <ul>
                           {tierBenefits
                             .filter((row) => row.values[i] !== false)
@@ -375,16 +357,9 @@ export default function Sponsors() {
               <thead>
                 <tr>
                   <td className="border-b border-rxpi-ink pb-4 pr-6 align-bottom">
-                    <RxpiSceneItem at={-0.55}>
-                      <p className="flex items-center gap-3 font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-muted sm:text-[13px]">
-                        <span className="h-2 w-2 flex-none bg-rxpi-red" aria-hidden />
-                        <span className="min-w-0">02 · Sponsorship tiers</span>
-                        <span className="h-px flex-1 bg-rxpi-ink/15" aria-hidden />
-                      </p>
-                    </RxpiSceneItem>
-                    <RxpiSceneItem at={-0.47}>
-                      <h2 className="mt-3 text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.02em] text-rxpi-ink">
-                        2026–27 sponsorship tiers
+                    <RxpiSceneItem at={-0.5}>
+                      <h2 className="text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.02em] text-rxpi-ink">
+                        2026–27 Sponsorship Tiers
                       </h2>
                     </RxpiSceneItem>
                   </td>
@@ -395,7 +370,7 @@ export default function Sponsors() {
                         at={-0.42 + i * 0.08}
                         className={`flex h-full flex-col border-l border-rxpi-ink px-4 py-4 lg:px-5 lg:py-5 compact:py-3.5 ${tier.band}`}
                       >
-                        <span className="font-plex-mono text-base font-semibold uppercase tracking-[0.16em] lg:text-lg">{tier.name}</span>
+                        <span className="text-lg font-semibold lg:text-xl">{tier.name}</span>
                         <span className="mt-1 text-sm font-normal leading-snug opacity-90">{tier.subtitle}</span>
                         <span className="mt-4 font-plex-mono text-[clamp(1.25rem,0.8rem+1vw,1.75rem)] font-medium leading-none tracking-[-0.02em] tabular-nums compact:mt-3 lg:whitespace-nowrap">
                           {tier.amount}
@@ -407,7 +382,7 @@ export default function Sponsors() {
               </thead>
               <tbody>
                 <tr className="border-b border-rxpi-line">
-                  <th scope="row" className="py-3.5 pr-4 align-top font-plex-mono text-[11.5px] font-medium uppercase leading-5 tracking-[0.12em] text-rxpi-muted sm:text-xs compact:py-3">
+                  <th scope="row" className="py-3.5 pr-4 align-top text-sm font-medium leading-5 text-rxpi-muted compact:py-3">
                     <RxpiSceneItem as="span" at={tierRowAt(0)} from="left" className="block">
                       Qualifying support
                     </RxpiSceneItem>
@@ -461,20 +436,20 @@ export default function Sponsors() {
           </div>
         </RxpiScene>
 
-        <RxpiScene id="budget" length={1} until={0.4} className="border-t border-rxpi-line bg-rxpi-sunken">
+        <RxpiScene id="budget" length={1} until={0.4} transition="shutter" label="Budget" className="border-t border-rxpi-line bg-rxpi-sunken">
           <div className="rx-container grid gap-10 xl:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] xl:gap-16">
             <RxpiSectionHeader
               sceneAt={-0.55}
-              label="03 · Budget"
-              title="Project Aquila budget, 2026–27"
+              title="Project Aquila Budget, 2026–27"
               description="All figures are 2026–27 estimates in US dollars."
             />
 
-            {/* The ruled rows stay put; each line item is entered in turn, its bar grows to its share, and the total lands last */}
+            {/* The ruled rows stay put; each line item is entered in turn, its bar grows to its share of the total
+                (the full track is the whole budget, so bar and percentage agree), and the total lands last */}
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">Project Aquila estimated 2026–27 budget in US dollars</caption>
               <thead>
-                <tr className="border-y border-rxpi-ink font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-muted sm:text-xs">
+                <tr className="border-y border-rxpi-ink text-sm text-rxpi-muted">
                   <th scope="col" className="py-3 pr-4 font-medium">Budget item</th>
                   <th scope="col" className="hidden w-[28%] py-3 pr-4 font-medium sm:table-cell">Share</th>
                   <th scope="col" className="whitespace-nowrap py-3 text-right font-medium">Cost (USD)</th>
@@ -496,7 +471,7 @@ export default function Sponsors() {
                             at={-0.17 + r * 0.07}
                             from="grow"
                             className="h-2 origin-left bg-rxpi-ink"
-                            style={{ width: `${(line.cost / budgetMax) * 100}%` }}
+                            style={{ width: `${(line.cost / budgetTotal) * 100}%` }}
                           />
                         </div>
                         <RxpiSceneItem
@@ -536,20 +511,14 @@ export default function Sponsors() {
           </div>
         </RxpiScene>
 
-        <RxpiScene id="contact" length={0.5} until={0.05} className="bg-rxpi-red text-white">
+        <RxpiScene id="contact" length={0.5} until={0.05} transition="plotter" label="Contact" className="bg-rxpi-red text-white">
           <div className="rx-container grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
             <div>
-              <RxpiSceneItem at={-0.55} from="left">
-                <p className="flex items-center gap-3 font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-white sm:text-[13px]">
-                  <span className="h-2 w-2 flex-none bg-white" aria-hidden />
-                  04 · Contact
-                </p>
-              </RxpiSceneItem>
               <RxpiSceneItem at={-0.45}>
-                <p className="mt-6 font-plex-mono text-rx-h2 font-medium uppercase italic tracking-[-0.04em]">Aim higher.</p>
+                <p className="font-plex-mono text-rx-h2 font-medium uppercase italic tracking-[-0.04em]">Aim higher.</p>
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.32}>
-                <h2 className="mt-8 text-rx-h3 font-semibold">Sponsor contact</h2>
+                <h2 className="mt-8 text-rx-h3 font-semibold">Sponsor Contact</h2>
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.24}>
                 <p className="mt-3 max-w-[34rem] text-pretty text-rx-lead text-white">
@@ -559,7 +528,7 @@ export default function Sponsors() {
               <RxpiSceneItem at={-0.14}>
                 <a
                   href={mailto("RXPI sponsorship")}
-                  className="mt-5 inline-flex min-h-11 items-center break-all font-plex-mono text-[clamp(1.125rem,0.9rem+1vw,1.75rem)] text-white underline decoration-white/60 underline-offset-[6px] transition-colors duration-150 hover:decoration-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-rxpi-red"
+                  className="mt-5 inline-flex min-h-11 items-center break-all text-[clamp(1.125rem,0.9rem+1vw,1.75rem)] font-medium text-white underline decoration-white/60 underline-offset-[6px] transition-colors duration-150 hover:decoration-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-rxpi-red"
                 >
                   {sponsorEmail}
                 </a>

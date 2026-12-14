@@ -66,9 +66,9 @@ export default function RxpiSubnav() {
                 href={link.href}
                 ref={active ? activeRef : undefined}
                 aria-current={active ? 'page' : undefined}
-                className={`relative flex h-14 flex-none items-center whitespace-nowrap px-2 text-xs uppercase tracking-[0.12em] transition-colors duration-150 focus:outline-none focus-visible:bg-rxpi-night-raised focus-visible:text-rxpi-night-fg focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rxpi-red min-[360px]:px-2.5 sm:px-3 sm:text-[13px] ${
+                className={`relative flex h-14 flex-none items-center whitespace-nowrap px-2 font-plex text-sm transition-colors duration-150 focus:outline-none focus-visible:bg-rxpi-night-raised focus-visible:text-rxpi-night-fg focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rxpi-red min-[360px]:px-2.5 sm:px-3 ${
                   active ? 'font-semibold text-rxpi-night-fg' : 'text-rxpi-night-muted hover:text-rxpi-night-fg'
-                } ${link.href === '/rocket' ? 'max-[399px]:hidden' : ''}`}
+                } ${link.href === '/rocket' ? 'max-[399px]:hidden' : ''} sm:text-[15px]`}
               >
                 <span className="lg:hidden">{link.shortLabel}</span>
                 <span className="hidden lg:inline">{link.label}</span>
@@ -81,10 +81,10 @@ export default function RxpiSubnav() {
         {pathname === '/rocket/aquila' && (
           <a
             href="#status"
-            className="hidden min-h-11 items-center gap-2 text-xs uppercase tracking-[0.12em] text-rxpi-night-muted transition-colors duration-150 hover:text-rxpi-night-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-rxpi-red xl:flex"
+            className="hidden min-h-11 items-center gap-2 font-plex text-sm text-rxpi-night-muted transition-colors duration-150 hover:text-rxpi-night-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-rxpi-red xl:flex"
           >
             <span className="h-2 w-2 bg-rxpi-red" aria-hidden />
-            Current gate · CDR
+            Now in manufacturing
           </a>
         )}
 

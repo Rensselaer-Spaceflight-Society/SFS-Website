@@ -142,9 +142,7 @@ export default function RxpiCallouts({
               className={`block ${plate ? 'bg-rxpi-night-sunken/90 px-3 py-2' : ''}`}
             >
               <span
-                className={`block font-plex-mono text-xs font-semibold uppercase tracking-[0.12em] ${
-                  dark ? 'text-rxpi-night-fg' : 'text-rxpi-ink'
-                }`}
+                className={`block text-sm font-semibold ${dark ? 'text-rxpi-night-fg' : 'text-rxpi-ink'}`}
               >
                 {c.title}
               </span>

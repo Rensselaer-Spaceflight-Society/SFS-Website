@@ -61,12 +61,12 @@ export default function RxpiReel({ label, photos }: Props) {
       <div className="rx-container">
         <div className="flex items-end justify-between gap-6">
           <RxpiSceneItem at={-0.5} from="fade">
-            <p className="font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-muted sm:text-[13px]">{label}</p>
+            <p className="text-sm font-medium text-rxpi-muted sm:text-[15px]">{label}</p>
           </RxpiSceneItem>
           <RxpiSceneItem at={-0.4} from="fade">
-            <p className="font-plex-mono text-xs font-semibold uppercase tabular-nums tracking-[0.14em] text-rxpi-muted sm:text-[13px]" aria-hidden>
+            <p className="font-plex-mono text-sm tabular-nums text-rxpi-muted" aria-hidden>
               {pinned ? <motion.span className="text-rxpi-ink">{frame}</motion.span> : <span className="text-rxpi-ink">{total}</span>}
-              {pinned ? ` / ${total}` : ' photos · swipe'}
+              {pinned ? ` / ${total}` : ' photos'}
             </p>
           </RxpiSceneItem>
         </div>

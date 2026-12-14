@@ -1,7 +1,6 @@
 'use client'
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
 import RxpiHero from "../../components/RxpiHero";
 import RxpiSubnav from "../../components/RxpiSubnav";
 import RxpiButton from "../../components/RxpiButton";
@@ -11,61 +10,72 @@ import RxpiReadouts from "../../components/RxpiReadouts";
 import RxpiSectionHeader from "../../components/RxpiSectionHeader";
 import RxpiGateTimeline, { Gate } from "../../components/RxpiGateTimeline";
 import RxpiSpecTable from "../../components/RxpiSpecTable";
-import RxpiCallouts from "../../components/RxpiCallouts";
-import RxpiCrosshairs from "../../components/RxpiCrosshairs";
-import RxpiTitleBlock from "../../components/RxpiTitleBlock";
+import RxpiGallery from "../../components/RxpiGallery";
 import RxpiDocument from "../../components/RxpiDocument";
 import RxpiSponsorCta from "../../components/RxpiSponsorCta";
+import RxpiAltairSection from "../../components/RxpiAltairSection";
+import { LAST_BEAT, LINK_AT } from "../../components/altair/timeline";
 import RxpiFooter from "../../components/RxpiFooter";
 
+// Figures come from the Altair design report (RXPI-DR-001, Rev A, October 2026) and the CDR deck (November 2026).
 const heroReadouts = [
-  { value: "7", unit: "kN", label: "Altair design thrust" },
-  { value: "340", unit: "psi", label: "Design chamber pressure" },
-  { value: "60,000", unit: "ft", label: "Target apogee (AGL)" },
-  { prefix: "Mach", value: "2.08", label: "Predicted max velocity" },
+  { value: "1,500", unit: "lbf", label: "Altair thrust class" },
+  { value: "395", unit: "psia", label: "Maximum chamber pressure" },
+  { value: "60,000", unit: "ft", label: "Target apogee above ground" },
+  { prefix: "Mach", value: "2.2", label: "Expected top speed" },
 ];
 
-// Update status and dates here as the program moves through its gates.
+// Update status and dates here as the program moves through its gates. Planned dates are CDR planning targets.
 const gates: Gate[] = [
   { id: "SRR", name: "System Requirements Review", purpose: "Defined what Aquila will build.", date: "Feb 2026", status: "complete", statusText: "Passed" },
-  { id: "PDR", name: "Preliminary Design Review", purpose: "Showed the concept works at 30% design.", date: "Spring 2026", status: "complete", statusText: "Passed" },
-  { id: "CDR", name: "Critical Design Review", purpose: "Freezes the design and clears it for manufacturing.", status: "current" },
-  { id: "TRR", name: "Test Readiness Review", purpose: "Safety gate before any hazardous test.", status: "planned" },
-  { id: "FRR", name: "Flight Readiness Review", purpose: "Final go for launch.", status: "planned" },
-  { id: "FLIGHT", name: "Albatross launch, Mojave Desert", status: "planned", milestone: true },
+  { id: "PDR", name: "Preliminary Design Review", purpose: "Showed the concept works at 30% design.", date: "Apr 2026", status: "complete", statusText: "Passed" },
+  { id: "CDR", name: "Critical Design Review", purpose: "Froze the design and cleared it for manufacturing.", date: "Nov 2026", status: "complete", statusText: "Passed" },
+  { id: "BUILD", name: "Manufacturing", purpose: "Printing, machining and composite layup.", status: "current", statusText: "In work" },
+  { id: "TRR", name: "Test Readiness Review", purpose: "Safety gate before cold flow and hot fire.", date: "Target Jan 2027", status: "planned" },
+  { id: "FRR", name: "Flight Readiness Review", purpose: "Final go for launch.", date: "Target Apr 2027", status: "planned" },
+  { id: "FLIGHT", name: "Albatross Launch, Mojave Desert", date: "Target Apr 2027", status: "planned", milestone: true },
 ];
 
 const testCampaign = [
-  { test: "Hydrostatic proof test", purpose: "Pressure vessels and feed lines held at 1.5× maximum expected operating pressure." },
-  { test: "Cold flow", purpose: "Nitrogen and water through the feed system and injector to check valves, flow rates and instrumentation." },
-  { test: "Valve and injector characterization", purpose: "Servo-actuated ball valve sweeps to set the mixture ratio and characterize the pintle injector." },
-  { test: "Igniter testing", purpose: "Head-end cartridge igniter qualified before the first engine start." },
-  { test: "Hot fire", purpose: "Full-duration hot fire of Altair on the test stand." },
-  { test: "Flight", purpose: "Albatross launch at Friends of Amateur Rocketry (FAR) in the Mojave Desert, California." },
-];
-
-const altairCallouts = [
-  { title: "Injector manifold", detail: "Stainless 316", x: 58.6, y: 36.8, labelX: 40, labelY: 10, side: "left" as const },
-  { title: "Pintle injector", detail: "Copper 110", x: 69.4, y: 25.6, labelX: 72, labelY: 52, side: "right" as const },
-  { title: "Combustion chamber", detail: "DMLS-printed AlSi10Mg", x: 32.3, y: 62.5, labelX: 55, labelY: 86, side: "right" as const },
+  { test: "Hydrostatic proof test", purpose: "Pressure vessels and feed lines held at 1.5× maximum expected operating pressure.", target: "Before cold flow" },
+  { test: "Cold flow", purpose: "Nitrogen and water through the feed system and injector to check valves, flow rates and instrumentation.", target: "Jan 2027" },
+  { test: "Valve and injector characterization", purpose: "Servo-actuated ball valve sweeps to set the mixture ratio and characterize the pintle injector.", target: "With cold flow" },
+  { test: "Igniter testing", purpose: "The cartridge igniter qualified before the first engine start.", target: "Before hot fire" },
+  { test: "Hot fire", purpose: "Full-duration hot fire of Altair on the new SFTS thrust stand.", target: "Feb 2027" },
+  { test: "Integrated hot fire", purpose: "Altair fired with the flight tanks and feed system.", target: "Mar 2027" },
+  { test: "Flight", purpose: "Albatross launch at Friends of Amateur Rocketry (FAR) in the Mojave Desert, California.", target: "Apr 2027" },
 ];
 
 const altairSpecs = [
-  { label: "Design thrust", value: "7 kN", alt: "~1,570 lbf" },
+  { label: "Thrust class", value: "1,500 lbf" },
+  { label: "Maximum thrust", value: "8.09 kN", alt: "about 1,820 lbf" },
   { label: "Propellants", value: "Nitrous oxide / ethanol" },
-  { label: "Feed system", value: "Pressure-fed, dual-acting vapor pressurization" },
-  { label: "Design chamber pressure", value: "340 psi", alt: "23.4 bar" },
-  { label: "Cooling", value: "Regenerative ethanol jacket with film cooling" },
-  { label: "Injector", value: "Copper 110 slot pintle" },
-  { label: "Injector manifold", value: "Stainless 316" },
-  { label: "Combustion chamber", value: "DMLS-printed AlSi10Mg, post-machined" },
-  { label: "Ignition", value: "Head-end cartridge igniter" },
+  { label: "Maximum chamber pressure", value: "395 psia", alt: "27.2 bar" },
+  { label: "Ideal specific impulse", value: "225 s" },
+  { label: "Cooling", value: "90 helical regenerative channels, 10% fuel film" },
+  { label: "Injector", value: "T2 copper pintle" },
+  { label: "Combustion chamber", value: "DMLS-printed AlSi10Mg" },
+  { label: "Ignition", value: "Estes C-6 cartridge, throat drilled out" },
+  { label: "Engine mass", value: "2.39 kg" },
 ];
 
-const altairAnalysis = [
-  { title: "Cooling solver", description: "We wrote our own regenerative cooling solver to check the jacket design." },
-  { title: "Flow model", description: "We use a multiphase flow tool to predict how the engine performs away from its design point." },
-  { title: "Change from RPU-1", description: "RPU-1 Reliant has no active cooling. Its graphite nozzle absorbs heat during a short burn." },
+const altairNotes = [
+  {
+    title: "CATNAP",
+    description: "Our own vehicle model couples tank boiling, multiphase flow in the feed lines, regenerative and film cooling, and combustion equilibrium.",
+  },
+  { title: "Change From RPU-1", description: "RPU-1 Reliant has no active cooling. Its graphite nozzle absorbs heat during a short burn." },
+];
+
+const manufacturing = [
+  { part: "Combustion chamber", process: "Printed in AlSi10Mg by direct metal laser sintering, then machined flat at the flange." },
+  { part: "Manifold and pintle closeout", process: "Machined from 6061-T6 aluminum." },
+  { part: "Pintle", process: "Machined from T2 copper." },
+  { part: "Bulkheads and retaining rings", process: "Milled, with SAE J1926 ports." },
+  { part: "Longerons and ground-support brackets", process: "Bent sheet metal, cut by SendCutSend." },
+  { part: "Body tubes", process: "Carbon fiber laid up over a fiberglass core." },
+  { part: "Fins", process: "Carbon fiber over a G-10 core, cut and beveled, with a carbon overwrap on the leading edge." },
+  { part: "SFTS thrust stand", process: "CNC-machined 7075-T6 engine mount on three 1,000 lb load cells." },
 ];
 
 const albatrossGroups = [
@@ -73,17 +83,26 @@ const albatrossGroups = [
     side: "left",
     title: "Mission",
     rows: [
-      { label: "Target apogee", value: "60,000 ft AGL", alt: "18.3 km" },
-      { label: "Predicted max velocity", value: "Mach 2.08" },
-      { label: "Planned launch site", value: "FAR, Mojave Desert" },
+      { label: "Target apogee above ground", value: "60,000+ ft", alt: "18.3 km" },
+      { label: "Expected top speed", value: "Mach 2.2" },
+      { label: "Launch site", value: "FAR, Mojave Desert" },
     ],
   },
   {
     side: "left",
     title: "Recovery",
     rows: [
-      { label: "Deployment", value: "Dual: drogue at apogee" },
-      { label: "Main parachute", value: "~1,000 ft AGL", alt: "305 m" },
+      { label: "Drogue", value: "6 ft, at apogee" },
+      { label: "Main", value: "24 ft, at 500 ft AGL" },
+    ],
+  },
+  {
+    side: "right",
+    title: "Vehicle",
+    rows: [
+      { label: "Diameter", value: "8 in", alt: "203 mm" },
+      { label: "Gross liftoff mass", value: "286.8 lb", alt: "130.1 kg" },
+      { label: "Total impulse", value: "112,000 N·s" },
     ],
   },
   {
@@ -91,18 +110,8 @@ const albatrossGroups = [
     title: "Propulsion",
     rows: [
       { label: "Engine", value: "RPU-2 Altair" },
-      { label: "Design thrust", value: "7 kN", alt: "~1,570 lbf" },
       { label: "Propellants", value: "Nitrous oxide / ethanol" },
-    ],
-  },
-  {
-    side: "right",
-    title: "Feed and control",
-    rows: [
-      { label: "Tanks", value: "Concentric propellant tanks" },
-      { label: "Pressurization", value: "Dual-acting vapor pressurization" },
-      { label: "Valves", value: "Custom servo-actuated ball valves" },
-      { label: "Electronics", value: "Custom PCB control hardware" },
+      { label: "Pressurization", value: "Nitrous vapor, both tanks" },
     ],
   },
 ];
@@ -110,85 +119,85 @@ const albatrossGroups = [
 // Groups fall in one after another, left side first
 const groupAt = (title: string) => albatrossGroups.findIndex((g) => g.title === title) * 0.1;
 
-// The PDR deck lives in public/rocket/aquila/; set src to null to hide its section.
+// Parts and figures from Riley Dunn's subscale components list (Airframe & Recovery)
+const subscaleSpecs = [
+  { label: "Diameter", value: "3 in", alt: "76 mm" },
+  { label: "Motor", value: "Aerotech J425, 38 mm solid" },
+  { label: "Airframe", value: "Fiberglass lower body, 5:1 Von Kármán nose cone" },
+  { label: "Fins", value: "G-10 fiberglass, water-jet cut" },
+  { label: "Recovery", value: "Dual deploy: drogue, then main" },
+  { label: "Altimeters", value: "Featherweight Blue Raven, Missile Works RRC3+ backup" },
+  { label: "Tracking", value: "Featherweight Swift GPS" },
+];
+
+const cdrPhotos = [
+  {
+    src: "/rocket/aquila/cdr_propulsion.jpg",
+    alt: "A member presents the Altair combustion chamber design at the Critical Design Review, with an exploded render on the screen",
+    caption: "Propulsion: the Altair combustion chamber.",
+  },
+  {
+    src: "/rocket/aquila/cdr_airframe.jpg",
+    alt: "A member presents the Albatross airframe structure at the Critical Design Review",
+    caption: "Airframe: the Albatross outer mold line.",
+  },
+  {
+    src: "/rocket/aquila/cdr_ground_support.jpg",
+    alt: "A member presents the SFTS thrust stand at the Critical Design Review",
+    caption: "Ground support: the SFTS thrust stand.",
+  },
+];
+
+// The documents live in public/rocket/aquila/; set a src to null to hide its card.
+const designReport = {
+  title: "Altair Design Report",
+  meta: "RXPI-DR-001, Rev A, October 2026. PDF, 5.9 MB",
+  description: "Design decisions, analysis and modeling behind the Altair thrust chamber: cooling, manifold, pintle injector, stress analysis and the exhaust plume.",
+  src: "/rocket/aquila/rxpi_altair_design_report_2026-27.pdf" as string | null,
+  cover: "/rocket/covers/altair_design_report.png",
+};
+
 const pdrPresentation = {
-  title: "Project Aquila Preliminary Design Review",
-  meta: "PDR · April 2026 · PDF · 4.9\u00a0MB",
+  title: "Preliminary Design Review Slides",
+  meta: "April 2026. PDF, 4.9 MB",
+  description: "Trade studies, interface control documents, the preliminary drawing tree and component failure-mode analysis for Altair and Albatross.",
   src: "/rocket/aquila/aquila_pdr_presentation_2026-04-19.pdf" as string | null,
   cover: "/rocket/covers/aquila_pdr_presentation.png",
 };
 
-// Hero background: the Project Aquila mission patch, faint behind the title. It sits farther back than the
-// engine, so while the hero is pinned it drifts up less and fades back as the text lifts away.
+// Hero background: the Project Aquila mission patch, faint behind the engine drawing. It sits farther back than the
+// drawing, so while the hero is pinned it drifts up less and fades back as the text lifts away.
 function HeroBackdrop() {
   const y = useSceneValue([0, 1], ["0%", "-3%"], "0%");
   const scale = useSceneValue([0, 1], [1, 1.03], 1);
   const fade = useSceneValue([0, 0.5, 1], [1, 1, 0.4], 1);
 
   return (
-    <>
-      <div className="absolute inset-x-0 bottom-[clamp(6rem,14svh,8rem)] top-[var(--rx-bars)] flex items-center justify-center short:hidden" aria-hidden>
-        <motion.div style={{ scale, y, opacity: fade }} className="relative aspect-[382/377] w-[min(78vw,56svh,40rem)]">
-          <Image src="/rocket/aquila/aquila_patch.png" alt="" fill sizes="40rem" className="object-contain opacity-[0.1] md:opacity-[0.16]" />
-        </motion.div>
-      </div>
-      <div className="absolute inset-x-0 bottom-0 top-[var(--rx-bars)]">
-        <div className="rx-container relative h-full">
-          <RxpiCrosshairs />
-        </div>
-      </div>
-    </>
+    <div className="absolute inset-x-0 bottom-[clamp(6rem,14svh,8rem)] top-[var(--rx-bars)] flex items-center justify-center short:hidden" aria-hidden>
+      <motion.div style={{ scale, y, opacity: fade }} className="relative aspect-[382/377] w-[min(78vw,56svh,40rem)]">
+        <Image src="/rocket/aquila/aquila_patch.png" alt="" fill sizes="40rem" className="object-contain opacity-[0.1] md:opacity-[0.16]" />
+      </motion.div>
+    </div>
   );
 }
 
-// Hero media: the camera pushes in slowly on the Altair render and it rises a little over the pinned stretch,
-// closer than the patch behind it. It stays on stage while the hero text lifts away, then leaves with the
-// hero; its drawing title block does not move.
+// Hero media: Altair's 90 helical cooling channels, drawn in white. The camera pushes in slowly and the
+// drawing rises a little over the pinned stretch, closer than the patch behind it. A dark wash under the
+// drawing keeps the patch from showing between its lines.
 function HeroEngine() {
   const scale = useSceneValue([0, 1], [1, 1.07], 1);
   const y = useSceneValue([0, 1], ["0%", "-5%"], "0%");
 
   return (
-    <div className="relative mx-auto w-full max-w-[min(44rem,60svh)] 3xl:max-w-[min(877px,60svh)] short:max-w-[15rem]">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_40%_at_50%_80%,rgba(255,255,255,0.09),transparent_70%)]" aria-hidden />
-      <motion.div style={{ scale, y }} className="relative aspect-[877/755] w-full">
-        <Image
-          src="/rocket/aquila/altair_exploded.png"
-          alt="Exploded render of the RPU-2 Altair engine"
-          fill
-          priority
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-contain"
-        />
-      </motion.div>
-      <RxpiTitleBlock
-        className="absolute bottom-2 right-0 hidden lg:block short:hidden"
-        rows={[
-          ["Article", "RPU-2 Altair"],
-          ["Program", "Project Aquila"],
-        ]}
-      />
-    </div>
-  );
-}
-
-// The exploded render settles to full size as the engine scene arrives; its callouts then appear one by one.
-function AltairDrawing() {
-  const scale = useSceneValue([-0.9, 0], [0.88, 1]);
-
-  return (
-    <motion.div
-      style={{ scale }}
-      className="relative mx-auto w-full max-w-[min(100%,calc((100svh-10rem)*877/755))] short:max-w-[22rem]"
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_40%_at_50%_80%,rgba(255,255,255,0.08),transparent_70%)]" aria-hidden />
-      <RxpiCallouts
-        src="/rocket/aquila/altair_exploded.png"
-        alt="Exploded render of the Altair engine: injector manifold, pintle injector, and regeneratively cooled combustion chamber"
-        width={877}
-        height={755}
-        callouts={altairCallouts}
-        sceneAt={0.02}
+    <motion.div style={{ scale, y }} className="relative mx-auto aspect-[1316/860] w-full max-w-[min(46rem,calc(60svh*1316/860))] short:max-w-[18rem]">
+      <div className="absolute -inset-[8%] bg-[radial-gradient(ellipse_closest-side,rgba(18,17,16,0.92)_55%,transparent)]" aria-hidden />
+      <Image
+        src="/rocket/aquila/altair_cooling_channels_lines.png"
+        alt="Line drawing of the Altair thrust chamber, showing its helical cooling channels"
+        fill
+        priority
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className="object-contain"
       />
     </motion.div>
   );
@@ -219,22 +228,17 @@ function AlbatrossGroup({ group, at }: { group: (typeof albatrossGroups)[number]
         <span className="absolute left-0 top-0 h-px w-8 bg-rxpi-red" aria-hidden />
       </RxpiSceneItem>
       <RxpiSceneItem at={at + 0.02} from="fade">
-        <h3 className="pt-3 font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-night-fg">{group.title}</h3>
+        <h3 className="pt-3 text-sm font-semibold text-rxpi-night-fg sm:text-[15px]">{group.title}</h3>
       </RxpiSceneItem>
       <dl className="mt-4 space-y-4 compact:mt-3 compact:space-y-3">
         {group.rows.map((row, i) => (
           <div key={row.label}>
-            <RxpiSceneItem
-              as="dt"
-              at={at + 0.03 + i * 0.035}
-              from="fade"
-              className="font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-night-muted sm:text-xs"
-            >
+            <RxpiSceneItem as="dt" at={at + 0.03 + i * 0.035} from="fade" className="text-sm text-rxpi-night-muted">
               {row.label}
             </RxpiSceneItem>
             <RxpiSceneItem as="dd" at={at + 0.03 + i * 0.035} from="fall" className="mt-1 text-rx-h3 leading-tight text-rxpi-night-fg">
               {row.value}
-              {row.alt && <span className="ml-2 font-plex-mono text-[0.55em] text-rxpi-night-muted">{row.alt}</span>}
+              {row.alt && <span className="ml-2 text-[0.55em] tabular-nums text-rxpi-night-muted">{row.alt}</span>}
             </RxpiSceneItem>
           </div>
         ))}
@@ -255,9 +259,8 @@ export default function Aquila() {
         <RxpiHero
           layout="split"
           length={0.8}
-          kicker="RXPI · Current program"
           title="Project Aquila"
-          description="RPU-2 Altair is a regeneratively cooled nitrous oxide and ethanol engine. FV01 Albatross is the flight vehicle we are designing to carry it to a 60,000 ft AGL target apogee."
+          description="RPU-2 Altair is a regeneratively cooled nitrous oxide and ethanol engine. FV01 Albatross is the flight vehicle it will carry to a 60,000 ft target apogee. Both passed their Critical Design Review in November 2026, and we are building them now."
           background={<HeroBackdrop />}
           media={<HeroEngine />}
           footer={
@@ -266,7 +269,7 @@ export default function Aquila() {
             </div>
           }
         >
-          <RxpiButton href="#status" tone="dark" icon={ArrowDown} block>
+          <RxpiButton href="#status" tone="dark" block>
             Program status
           </RxpiButton>
           <RxpiButton href="/rocket/sponsors" variant="secondary" tone="dark" block>
@@ -274,14 +277,13 @@ export default function Aquila() {
           </RxpiButton>
         </RxpiHero>
 
-        <RxpiScene id="status" length={0.8} until={0.45} className="bg-rxpi-paper">
+        <RxpiScene id="status" length={0.8} until={0.45} transition="slate" label="Program Status" className="bg-rxpi-paper">
           <div className="rx-container">
-            {/* Starts early so the band coming up under the hero shows its label as soon as it is on screen */}
+            {/* Starts early so the band coming up under the hero shows its title as soon as it is on screen */}
             <RxpiSectionHeader
               sceneAt={-0.75}
-              label="01 · Program status"
-              title="Aquila review gates"
-              description="We completed SRR in February 2026 and passed PDR in spring 2026. CDR is in work. We freeze the Altair and Albatross designs for fabrication at CDR. After that, any design change needs an engineering change request approved by the chief engineer and program manager."
+              title="From Design Review to Flight"
+              description="We passed SRR in February 2026, PDR in April and the combined Critical Design and Manufacturing Readiness Review on November 6. The Altair and Albatross designs are frozen, and any change now needs an engineering change request approved by the chief engineer and program manager."
             />
 
             <div className="mt-12 sm:mt-14 compact:mt-6">
@@ -293,18 +295,19 @@ export default function Aquila() {
           </div>
         </RxpiScene>
 
-        <RxpiScene length={0.7} until={0.2} className="bg-rxpi-paper">
+        <RxpiScene length={0.7} until={0.3} className="bg-rxpi-paper">
           <div className="rx-container">
             <RxpiSceneItem at={-0.45} from="fade">
-              <p className="font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-muted sm:text-[13px]">Test campaign · planned</p>
+              <h2 className="text-rx-h3 font-semibold tracking-[-0.01em] text-rxpi-ink">Test Campaign</h2>
             </RxpiSceneItem>
-            <table className="mt-4 w-full border-collapse text-left">
-              <caption className="sr-only">Project Aquila test campaign, in order</caption>
+            <table className="mt-5 w-full border-collapse text-left">
+              <caption className="sr-only">Project Aquila test campaign, in order, with target dates</caption>
               <thead className="max-sm:sr-only">
-                <tr className="border-y border-rxpi-ink font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-muted sm:text-xs">
+                <tr className="border-y border-rxpi-ink text-sm text-rxpi-muted">
                   <th scope="col" className="w-12 py-3 pr-4 font-medium">No.</th>
-                  <th scope="col" className="w-[30%] py-3 pr-4 font-medium">Test</th>
-                  <th scope="col" className="py-3 font-medium">Purpose</th>
+                  <th scope="col" className="w-[28%] py-3 pr-4 font-medium">Test</th>
+                  <th scope="col" className="py-3 pr-4 font-medium">Purpose</th>
+                  <th scope="col" className="w-[16%] py-3 font-medium">Target</th>
                 </tr>
               </thead>
               <tbody className="border-t border-rxpi-ink sm:border-t-0">
@@ -313,61 +316,74 @@ export default function Aquila() {
                   <RxpiSceneItem
                     as="tr"
                     key={row.test}
-                    at={-0.3 + i * 0.1}
+                    at={-0.3 + i * 0.07}
                     from="left"
                     className="grid grid-cols-[2.5rem_1fr] border-b border-rxpi-line py-4 sm:table-row sm:py-0"
                   >
-                    <td className="row-span-2 font-plex-mono text-sm text-rxpi-muted sm:py-4 sm:pr-4 sm:align-top">{String(i + 1).padStart(2, "0")}</td>
-                    <td className="font-medium text-rxpi-ink sm:py-4 sm:pr-4 sm:align-top">{row.test}</td>
-                    <td className="mt-1 text-pretty text-rx-body text-rxpi-muted sm:mt-0 sm:py-4 sm:align-top">{row.purpose}</td>
+                    <td className="row-span-3 font-plex-mono text-sm tabular-nums text-rxpi-muted sm:py-3.5 sm:pr-4 sm:align-top compact:sm:py-2.5">{String(i + 1).padStart(2, "0")}</td>
+                    <td className="font-medium text-rxpi-ink sm:py-3.5 sm:pr-4 sm:align-top compact:sm:py-2.5">{row.test}</td>
+                    <td className="mt-1 text-pretty text-rx-body text-rxpi-muted sm:mt-0 sm:py-3.5 sm:pr-4 sm:align-top compact:sm:py-2.5 compact:text-[15px]">{row.purpose}</td>
+                    <td className="mt-1 text-sm font-medium text-rxpi-ink sm:mt-0 sm:py-3.5 sm:align-top compact:sm:py-2.5">{row.target}</td>
                   </RxpiSceneItem>
                 ))}
               </tbody>
             </table>
-          </div>
-        </RxpiScene>
-
-        <RxpiScene id="altair" length={0.9} until={0.45} className="bg-rxpi-night text-rxpi-night-fg" decor={<RxpiCrosshairs />}>
-          {/* Large screens: the drawing on the left, the header above its title block on the right */}
-          <div className="rx-container grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-rows-[auto_1fr_auto] lg:gap-x-16 lg:gap-y-0">
-            <div className="lg:col-start-2 lg:row-start-1">
-              <RxpiSectionHeader
-                tone="dark"
-                sceneAt={-0.5}
-                label="02 · Engine"
-                title="RPU-2 Altair"
-                description="Ethanol flows through a regenerative jacket in the printed chamber wall before it reaches the injector, and a film of fuel cools the inner wall."
-              />
-            </div>
-
-            <RxpiSceneItem at={-0.55} from="fade" className="lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:self-center">
-              <AltairDrawing />
-            </RxpiSceneItem>
-
-            <RxpiSceneItem at={0.45} from="fall" className="max-lg:-mt-4 lg:col-start-2 lg:row-start-3">
-              <RxpiTitleBlock
-                rows={[
-                  ["Article", "RPU-2 Altair"],
-                  ["View", "Exploded render"],
-                ]}
-              />
+            <RxpiSceneItem at={0.22} from="fade">
+              <p className="mt-4 text-sm text-rxpi-muted">
+                Targets from the November 2026 CDR schedule. Supplier, facility and launch-site dates are not confirmed yet.
+              </p>
             </RxpiSceneItem>
           </div>
         </RxpiScene>
 
-        <RxpiScene length={0.7} until={0.24} className="bg-rxpi-night text-rxpi-night-fg" decor={<RxpiCrosshairs />}>
+        {/* The page's one long scroll moment: the real Altair CAD drawn, turned to metal, taken apart and sectioned.
+            Screens that can't pin it get the same story in still figures. */}
+        <RxpiScene id="altair" length={2.4} until={LAST_BEAT} anchor={LINK_AT} transition="slate" label="Engine" className="bg-rxpi-paper">
+          <RxpiAltairSection
+            header={
+              <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
+                <RxpiSceneItem at={-0.5}>
+                  <h2 className="text-balance text-rx-h2 font-semibold tracking-[-0.02em] text-rxpi-ink">RPU-2 Altair</h2>
+                </RxpiSceneItem>
+                <RxpiSceneItem at={-0.42}>
+                  <p className="max-w-[42rem] text-pretty text-rx-lead text-rxpi-muted">
+                    Ethanol runs through 90 helical channels in the printed chamber wall before it reaches the copper pintle injector, and a film
+                    of fuel cools the inner wall. An additive in the fuel lays down a thermal barrier coating while the engine runs.
+                  </p>
+                </RxpiSceneItem>
+              </div>
+            }
+          />
+        </RxpiScene>
+
+        <RxpiScene length={0.7} until={0.3} className="bg-rxpi-night text-rxpi-night-fg">
           <div className="rx-container grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
-            <RxpiSpecTable title="Altair specifications" specs={altairSpecs} tone="dark" sceneAt={-0.4} />
+            <RxpiSpecTable title="Altair Specifications" specs={altairSpecs} tone="dark" sceneAt={-0.4} />
 
-            <div className="grid gap-px border-y border-rxpi-night-line bg-rxpi-night-line md:grid-cols-3 lg:grid-cols-1">
-              {altairAnalysis.map((item, i) => (
-                <div key={item.title} className="bg-rxpi-night py-6 md:px-6 md:first:pl-0 lg:px-0">
-                  <RxpiSceneItem at={0.08 + i * 0.08} from="fall">
-                    <h3 className="font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-night-fg sm:text-[13px]">{item.title}</h3>
-                    <p className="mt-3 text-pretty text-rx-body text-rxpi-night-muted">{item.description}</p>
-                  </RxpiSceneItem>
-                </div>
-              ))}
+            <div>
+              <RxpiSceneItem as="figure" at={-0.1} from="wipe">
+                <Image
+                  src="/rocket/aquila/altair_plume_mach.jpg"
+                  alt="Simulated Altair exhaust plume colored by Mach number, showing a train of shock diamonds"
+                  width={2400}
+                  height={688}
+                  sizes="(min-width: 1024px) 35vw, 100vw"
+                  className="h-auto w-full"
+                />
+                <figcaption className="mt-2 text-sm text-rxpi-night-muted">
+                  Simulated exhaust plume at 0.80 bar ambient pressure, colored by Mach number. Solver written by Max Slavik.
+                </figcaption>
+              </RxpiSceneItem>
+              <div className="mt-8 grid gap-px border-y border-rxpi-night-line bg-rxpi-night-line md:grid-cols-2 lg:grid-cols-1 compact:mt-5">
+                {altairNotes.map((item, i) => (
+                  <div key={item.title} className="bg-rxpi-night py-5 md:px-6 md:first:pl-0 lg:px-0 compact:py-3">
+                    <RxpiSceneItem at={0.1 + i * 0.08} from="fall">
+                      <h3 className="text-sm font-semibold text-rxpi-night-fg sm:text-[15px]">{item.title}</h3>
+                      <p className="mt-2 text-pretty text-rx-body text-rxpi-night-muted">{item.description}</p>
+                    </RxpiSceneItem>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </RxpiScene>
@@ -376,13 +392,12 @@ export default function Aquila() {
           id="albatross"
           length={0.9}
           until={0.44}
+          transition="slate"
+          label="Flight Vehicle"
           className="bg-[#111010] text-rxpi-night-fg"
           decor={
-            <>
-              {/* The hatching sits on the stage so it holds still with the content */}
-              <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,rgba(255,255,255,0.03)_0_1px,transparent_1px_8px)]" aria-hidden />
-              <RxpiCrosshairs />
-            </>
+            // The hatching sits on the stage so it holds still with the content
+            <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,rgba(255,255,255,0.03)_0_1px,transparent_1px_8px)]" aria-hidden />
           }
         >
           {/* Large screens: header and the left groups, the rocket, then the right groups, all on one sheet */}
@@ -391,9 +406,8 @@ export default function Aquila() {
               <RxpiSectionHeader
                 tone="dark"
                 sceneAt={-0.5}
-                label="03 · Flight vehicle"
                 title="FV01 Albatross"
-                description="Albatross is our first liquid-propellant flight vehicle: a single-stage rocket powered by Altair, with concentric propellant tanks. We sized it for a 60,000 ft AGL target apogee and plan to fly it at FAR."
+                description="Albatross is our first liquid-propellant flight vehicle: a single-stage, 8-inch rocket powered by Altair. Nitrous oxide vapor pressurizes both of its concentric propellant tanks."
               />
             </div>
 
@@ -422,30 +436,94 @@ export default function Aquila() {
           </div>
         </RxpiScene>
 
-        {pdrPresentation.src && (
-          <RxpiScene id="pdr" length={0.5} until={0.05} className="border-t border-rxpi-line bg-rxpi-sunken">
-            <div className="rx-container">
-              <RxpiSectionHeader
-                sceneAt={-0.5}
-                label="04 · Design review"
-                title="Preliminary Design Review"
-                description="The slides we presented at the Aquila Preliminary Design Review, which we passed in April 2026."
-              />
-              {/* The cover and text arrive with the card; the links land once the stage holds */}
-              <div className="mt-10">
+        <RxpiScene id="subscale" length={0.6} until={0.3} className="bg-rxpi-night-sunken text-rxpi-night-fg">
+          <div className="rx-container grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-16">
+            <RxpiSectionHeader
+              tone="dark"
+              sceneAt={-0.5}
+              label="In Build"
+              title="Subscale Albatross"
+              description="A 3-inch, solid-motor version of Albatross. We are building it now to fly our dual-deploy recovery and avionics before the full-size vehicle."
+            />
+            <RxpiSpecTable title="Subscale Vehicle" specs={subscaleSpecs} tone="dark" sceneAt={-0.3} />
+          </div>
+        </RxpiScene>
+
+        <RxpiScene id="manufacturing" length={0.8} until={0.4} transition="slate" label="Manufacturing" className="bg-rxpi-paper">
+          <div className="rx-container">
+            <RxpiSectionHeader
+              sceneAt={-0.55}
+              title="How We Are Building It"
+              description="Manufacturing started once CDR froze the design. These are the main parts and how each one is made."
+            />
+            <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-16 compact:mt-6">
+              <dl className="grid gap-x-10 border-t border-rxpi-ink sm:grid-cols-2">
+                {manufacturing.map((item, i) => (
+                  <RxpiSceneItem key={item.part} at={-0.3 + i * 0.05} from="fade" className="border-b border-rxpi-line py-3.5 compact:py-2.5">
+                    <dt className="font-medium text-rxpi-ink">{item.part}</dt>
+                    <dd className="mt-1 text-pretty text-sm leading-relaxed text-rxpi-muted">{item.process}</dd>
+                  </RxpiSceneItem>
+                ))}
+              </dl>
+              <RxpiSceneItem as="figure" at={0.12} from="wipe" className="mx-auto w-full max-w-[min(100%,calc((100svh-24rem)*1167/960))]">
+                <Image
+                  src="/rocket/aquila/sfts_thrust_stand.jpg"
+                  alt="Render of the SFTS thrust stand: a horizontal engine mount on a steel truss frame"
+                  width={1167}
+                  height={960}
+                  sizes="(min-width: 1024px) 30vw, 100vw"
+                  className="h-auto w-full"
+                />
+                <figcaption className="mt-2 text-sm text-rxpi-muted">The SFTS thrust stand for Altair&apos;s hot fires.</figcaption>
+              </RxpiSceneItem>
+            </div>
+          </div>
+        </RxpiScene>
+
+        <RxpiScene id="cdr" length={0.6} until={0.2} transition="slate" label="Design Reviews" className="bg-rxpi-sunken">
+          <div className="rx-container">
+            <RxpiSectionHeader
+              sceneAt={-0.55}
+              label="November 6, 2026"
+              title="Critical Design Review"
+              description="Each subteam lead presented their design, analysis and manufacturing plan, from the engine and fluid systems to the airframe, ground support and electronics."
+            />
+            <div className="mt-10 compact:mt-6">
+              <RxpiGallery photos={cdrPhotos} columns={3} sceneAt={-0.25} />
+            </div>
+          </div>
+        </RxpiScene>
+
+        <RxpiScene id="documents" length={0.5} until={0.15} className="border-t border-rxpi-line bg-rxpi-sunken">
+          <div className="rx-container">
+            <RxpiSceneItem at={-0.5}>
+              <h2 className="text-rx-h3 font-semibold tracking-[-0.01em] text-rxpi-ink">Reports and Slides</h2>
+            </RxpiSceneItem>
+            <div className="mt-6 grid gap-5 xl:grid-cols-2">
+              {designReport.src && (
+                <RxpiDocument
+                  title={designReport.title}
+                  meta={designReport.meta}
+                  description={designReport.description}
+                  src={designReport.src}
+                  cover={designReport.cover}
+                  sceneAt={-0.35}
+                />
+              )}
+              {pdrPresentation.src && (
                 <RxpiDocument
                   title={pdrPresentation.title}
                   meta={pdrPresentation.meta}
-                  description="Trade studies, interface control documents, the preliminary drawing tree and component failure-mode analysis for Altair and Albatross."
+                  description={pdrPresentation.description}
                   src={pdrPresentation.src}
                   cover={pdrPresentation.cover}
                   coverShape="slide"
                   sceneAt={-0.2}
                 />
-              </div>
+              )}
             </div>
-          </RxpiScene>
-        )}
+          </div>
+        </RxpiScene>
 
         <RxpiSponsorCta />
       </main>

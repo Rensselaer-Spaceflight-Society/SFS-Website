@@ -32,7 +32,7 @@ export default function RxpiReadouts({ items, tone = 'light', sceneAt }: Props) 
   const cellClass = `flex min-w-0 flex-col-reverse justify-end gap-2 py-5 pl-4 pr-3 sm:py-6 sm:pl-6 compact:py-4 ${flush} ${
     dark ? 'bg-rxpi-night' : 'bg-rxpi-paper'
   }`;
-  const labelClass = `font-plex-mono text-[11.5px] font-medium uppercase leading-snug tracking-[0.12em] sm:text-xs ${
+  const labelClass = `text-sm leading-snug ${
     dark ? 'text-rxpi-night-muted' : 'text-rxpi-muted'
   }`;
   const valueClass = `flex flex-wrap items-baseline gap-x-1.5 font-plex-mono font-medium tracking-[-0.02em] tabular-nums text-rx-readout ${

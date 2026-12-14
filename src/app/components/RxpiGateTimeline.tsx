@@ -72,13 +72,11 @@ export default function RxpiGateTimeline({ gates, tone = 'light', sceneRange }: 
     );
   };
 
-  const chip = (gate: Gate) => {
-    const base = 'inline-block px-2 py-1 font-plex-mono text-xs font-semibold uppercase tracking-[0.12em] sm:text-[13px]';
-    if (gate.status === 'complete') {
-      return `${base} border ${dark ? 'border-rxpi-night-green text-rxpi-night-green' : 'border-rxpi-green text-rxpi-green'}`;
-    }
-    if (gate.status === 'current') return `${base} bg-rxpi-red text-white`;
-    return `${base} border ${dark ? 'border-rxpi-night-line text-rxpi-night-muted' : 'border-rxpi-line text-rxpi-muted'}`;
+  // Status is written out, so the color only reinforces it
+  const statusClass = (gate: Gate) => {
+    if (gate.status === 'complete') return dark ? 'text-rxpi-night-green' : 'text-rxpi-green';
+    if (gate.status === 'current') return red;
+    return muted;
   };
 
   return (
@@ -112,7 +110,7 @@ export default function RxpiGateTimeline({ gates, tone = 'light', sceneRange }: 
           <RxpiSceneItem at={gateAt(index)} from={sceneRange ? 'pop' : 'fade'} className="relative flex-none">
             {marker(gate)}
           </RxpiSceneItem>
-          <RxpiSceneItem at={gateAt(index) + step * 0.2} from={sceneRange ? 'up' : 'fade'} className="relative min-w-0 md:mt-6">
+          <RxpiSceneItem at={gateAt(index) + step * 0.2} from={sceneRange ? 'up' : 'fade'} className="relative min-w-0 md:mt-6 compact:md:mt-4">
             <p
               className={`font-plex-mono text-[clamp(1.75rem,1rem+1.5vw,2.75rem)] font-semibold leading-none tracking-[-0.02em] ${
                 gate.status === 'current' ? red : gate.status === 'planned' ? muted : ink
@@ -120,14 +118,14 @@ export default function RxpiGateTimeline({ gates, tone = 'light', sceneRange }: 
             >
               {gate.id}
             </p>
-            <p className={`mt-3 text-pretty text-base leading-snug lg:text-[17px] ${gate.status === 'planned' ? muted : ink}`}>{gate.name}</p>
-            {gate.purpose && <p className={`mt-2 text-pretty text-[15px] leading-snug ${muted}`}>{gate.purpose}</p>}
-            <p className="mt-4">
-              <span className={chip(gate)}>{gate.statusText ?? statusLabel[gate.status]}</span>
+            <p className={`mt-3 text-pretty text-base leading-snug lg:text-[17px] compact:mt-2 compact:text-[15px] ${gate.status === 'planned' ? muted : ink}`}>{gate.name}</p>
+            {gate.purpose && <p className={`mt-2 text-pretty text-[15px] leading-snug compact:mt-1 compact:text-sm ${muted}`}>{gate.purpose}</p>}
+            <p className="mt-4 text-sm compact:mt-2.5">
+              <span className={`font-semibold ${statusClass(gate)}`}>{gate.statusText ?? statusLabel[gate.status]}</span>
+              {gate.date && <span className={`block ${muted}`}>{gate.date}</span>}
             </p>
-            {gate.date && <p className={`mt-2 font-plex-mono text-xs uppercase tracking-[0.12em] ${muted}`}>{gate.date}</p>}
             {gate.facts && (
-              <ul className={`mt-3 space-y-1.5 font-plex-mono text-[11.5px] uppercase leading-snug tracking-[0.1em] ${muted}`}>
+              <ul className={`mt-3 space-y-1 text-[13px] leading-snug compact:mt-2 compact:space-y-0.5 ${muted}`}>
                 {gate.facts.map((fact) => (
                   <li key={fact} className="flex gap-2">
                     <span className="mt-[0.5em] h-px w-2.5 flex-none bg-rxpi-red" aria-hidden />

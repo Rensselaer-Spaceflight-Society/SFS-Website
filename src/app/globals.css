@@ -95,7 +95,11 @@
 @custom-variant snug (@media (min-width: 768px) and (max-height: 960px));
 
 /* Laptop-height windows where pinned scroll scenes need to tighten up to fit (e.g. 1366x768 once browser bars are subtracted) */
-@custom-variant compact (@media (min-width: 768px) and (min-height: 600px) and (max-height: 760px));
+@custom-variant compact (@media (min-width: 768px) and (min-height: 541px) and (max-height: 760px));
+
+/* Screens where scroll scenes pin (RxpiScene's own size test) with motion allowed. The Altair section lays out
+   its live stage for these from the first paint, before its scripts have run. */
+@custom-variant pinnable (@media (min-width: 768px) and (min-height: 541px) and (prefers-reduced-motion: no-preference));
 
 /* A pinned stage has to fit on screen, so the largest steps also follow the screen height, and laptop-height
    windows go back to the tighter scale */
@@ -106,7 +110,7 @@
   }
 }
 
-@media (min-width: 768px) and (min-height: 600px) and (max-height: 760px) {
+@media (min-width: 768px) and (min-height: 541px) and (max-height: 760px) {
   :root {
     --text-rx-display: min(clamp(3rem, 2rem + 5vw, 9rem), 17svh);
     --text-rx-h1: min(clamp(2.5rem, 1.5rem + 3.2vw, 5.5rem), 14svh);
