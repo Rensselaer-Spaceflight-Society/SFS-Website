@@ -39,11 +39,7 @@ const socials = [
   { href: 'https://discord.gg/Y8uVhAqGsQ', label: 'Discord', icon: faDiscord },
 ];
 
-type Props = {
-  showTagline?: boolean;
-};
-
-export default function RxpiFooter({ showTagline = true }: Props) {
+export default function RxpiFooter() {
   const linkClass =
     'inline-flex min-h-11 items-center text-sm text-rxpi-night-fg/85 transition-colors duration-150 hover:text-rxpi-night-fg focus:outline-none focus-visible:underline';
 
@@ -60,9 +56,6 @@ export default function RxpiFooter({ showTagline = true }: Props) {
               className="h-auto w-[min(78vw,26rem)]"
             />
           </Link>
-          {showTagline && (
-            <p className="mt-6 font-plex-mono text-sm font-medium uppercase italic tracking-[-0.01em] text-rxpi-night-fg">Aim higher.</p>
-          )}
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">

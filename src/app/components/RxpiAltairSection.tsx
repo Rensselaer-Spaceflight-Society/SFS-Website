@@ -20,7 +20,7 @@ const ASSEMBLED = {
   width: 1600,
   height: 900,
   alt: 'RPU-2 Altair assembled: the printed AlSi10Mg thrust chamber, the manifold bolted to its flange, and the N2O inlet fitting on the pintle closeout',
-  caption: 'Altair as frozen at CDR, rendered from the team’s CAD.',
+  caption: 'Altair as it stood at CDR, rendered from our CAD.',
 };
 const REPORT_FIGURE = {
   src: '/rocket/aquila/altair_exploded_labeled.jpg',
@@ -41,7 +41,7 @@ const SECTION_STILLS = {
     width: 1600,
     height: 1000,
     alt: 'Altair cut across the chamber, the cut face in red, showing a ring of 90 cooling channel ports inside the wall',
-    caption: 'Ethanol runs through 90 helical channels in the chamber wall.',
+    caption: 'The 90 cooling channels, cut across the chamber.',
   },
 };
 
@@ -63,8 +63,8 @@ const NARROW = 640;
 const NARROW_REACH = 56;
 
 const CAPTIONS: Record<CaptionId, string> = {
-  cdr: 'As frozen at CDR, November 2026. In manufacturing now.',
-  channels: 'Ethanol runs through 90 helical channels in the chamber wall.',
+  cdr: 'The design we took to CDR in November 2026.',
+  channels: 'The 90 cooling channels, cut across the chamber.',
 };
 
 // Stations along the engine axis (mm from the throat, toward the injector) for the cross-section's scale
@@ -83,9 +83,9 @@ const stationShare = (y: number) => Math.min(Math.max((STATION_TOP - y) / STATIO
 const midSentence = (name: string) => (/^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name);
 
 const DESCRIPTION =
-  'Animation, driven by scrolling: Altair is drawn in ink lines, then turns to metal. It comes apart into its parts: ' +
+  'Scrolling animation of the Altair CAD model. It separates into its parts (' +
   LABELS.map((label) => midSentence(label.name)).join(', ') +
-  '. It is then cut in half lengthwise, with the cut faces in red and the cooling channels inside the wall, and a cross-section travels from the injector end to the nozzle exit, showing the ring of 90 channels, while the part it has passed stays as a faint line drawing.';
+  '), then is cut lengthwise to show the 90 cooling channels in the chamber wall.';
 
 // Room kept free above and below the engine for the label rows and the caption. A row too wide for the stage at
 // the usual spacing (a narrow stage with large text) closes up, down to the smaller gap.

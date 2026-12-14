@@ -550,7 +550,7 @@ export default function Sponsors() {
         </RxpiScene>
       </main>
 
-      <RxpiFooter showTagline={false} />
+      <RxpiFooter />
     </div>
   );
 }

@@ -657,7 +657,7 @@ export default function Rocket() {
         <RxpiSponsorCta />
       </main>
 
-      <RxpiFooter showTagline={false} />
+      <RxpiFooter />
     </div>
   );
 }

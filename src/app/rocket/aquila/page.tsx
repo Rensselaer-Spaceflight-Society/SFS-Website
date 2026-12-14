@@ -27,12 +27,12 @@ const heroReadouts = [
 
 // Update status and dates here as the program moves through its gates. Planned dates are CDR planning targets.
 const gates: Gate[] = [
-  { id: "SRR", name: "System Requirements Review", purpose: "Defined what Aquila will build.", date: "Feb 2026", status: "complete", statusText: "Passed" },
-  { id: "PDR", name: "Preliminary Design Review", purpose: "Showed the concept works at 30% design.", date: "Apr 2026", status: "complete", statusText: "Passed" },
-  { id: "CDR", name: "Critical Design Review", purpose: "Froze the design and cleared it for manufacturing.", date: "Nov 2026", status: "complete", statusText: "Passed" },
-  { id: "BUILD", name: "Manufacturing", purpose: "Printing, machining and composite layup.", status: "current", statusText: "In work" },
-  { id: "TRR", name: "Test Readiness Review", purpose: "Safety gate before cold flow and hot fire.", date: "Target Jan 2027", status: "planned" },
-  { id: "FRR", name: "Flight Readiness Review", purpose: "Final go for launch.", date: "Target Apr 2027", status: "planned" },
+  { id: "SRR", name: "System Requirements Review", purpose: "Agreed on what Aquila has to do and what we would build to do it.", date: "Feb 2026", status: "complete", statusText: "Passed" },
+  { id: "PDR", name: "Preliminary Design Review", purpose: "At 30% design, we showed the concept works.", date: "Apr 2026", status: "complete", statusText: "Passed" },
+  { id: "CDR", name: "Critical Design Review", purpose: "Locked the design and gave us the go-ahead to start making parts.", date: "Nov 2026", status: "complete", statusText: "Passed" },
+  { id: "BUILD", name: "Manufacturing", purpose: "Printing the chamber, machining the metal parts and laying up carbon fiber.", status: "current", statusText: "In work" },
+  { id: "TRR", name: "Test Readiness Review", purpose: "The safety review we have to pass before any cold flow or hot fire.", date: "Target Jan 2027", status: "planned" },
+  { id: "FRR", name: "Flight Readiness Review", purpose: "Last sign-off before launch.", date: "Target Apr 2027", status: "planned" },
   { id: "FLIGHT", name: "Albatross Launch, Mojave Desert", date: "Target Apr 2027", status: "planned", milestone: true },
 ];
 
@@ -40,7 +40,7 @@ const testCampaign = [
   { test: "Hydrostatic Proof Test", purpose: "Pressure vessels and feed lines held at 1.5× maximum expected operating pressure.", target: "Before cold flow" },
   { test: "Cold Flow", purpose: "Nitrogen and water through the feed system and injector to check valves, flow rates and instrumentation.", target: "Jan 2027" },
   { test: "Valve and Injector Characterization", purpose: "Servo-actuated ball valve sweeps to set the mixture ratio and characterize the pintle injector.", target: "With cold flow" },
-  { test: "Igniter Testing", purpose: "The cartridge igniter qualified before the first engine start.", target: "Before hot fire" },
+  { test: "Igniter Testing", purpose: "Qualifying the cartridge igniter before the first engine start.", target: "Before hot fire" },
   { test: "Hot Fire", purpose: "Full-duration hot fire of Altair on the new SFTS thrust stand.", target: "Feb 2027" },
   { test: "Integrated Hot Fire", purpose: "Altair fired with the flight tanks and feed system.", target: "Mar 2027" },
   { test: "Flight", purpose: "Albatross launch at Friends of Amateur Rocketry (FAR) in the Mojave Desert, California.", target: "Apr 2027" },
@@ -62,9 +62,9 @@ const altairSpecs = [
 const altairNotes = [
   {
     title: "CATNAP",
-    description: "Our own vehicle model couples tank boiling, multiphase flow in the feed lines, regenerative and film cooling, and combustion equilibrium.",
+    description: "The vehicle model we wrote ourselves. It solves tank boiling, multiphase flow in the feed lines, regenerative and film cooling, and combustion equilibrium together, so a change to one shows up in the rest.",
   },
-  { title: "Change From RPU-1", description: "RPU-1 Reliant has no active cooling. Its graphite nozzle absorbs heat during a short burn." },
+  { title: "Change From RPU-1", description: "RPU-1 Reliant has no active cooling at all. Its graphite nozzle just soaks up heat, which only works because the burn is short. Altair is our first engine that cools itself." },
 ];
 
 const manufacturing = [
@@ -152,7 +152,7 @@ const cdrPhotos = [
 const designReport = {
   title: "Altair Design Report",
   meta: "RXPI-DR-001, Rev A, October 2026. PDF, 5.9 MB",
-  description: "Design decisions, analysis and modeling behind the Altair thrust chamber: cooling, manifold, pintle injector, stress analysis and the exhaust plume.",
+  description: "Why the Altair thrust chamber looks the way it does. Covers the cooling channels, manifold, pintle injector, stress analysis and exhaust plume.",
   src: "/rocket/aquila/rxpi_altair_design_report_2026-27.pdf" as string | null,
   cover: "/rocket/covers/altair_design_report.png",
 };
@@ -160,7 +160,7 @@ const designReport = {
 const pdrPresentation = {
   title: "Preliminary Design Review Slides",
   meta: "April 2026. PDF, 4.9 MB",
-  description: "Trade studies, interface control documents, the preliminary drawing tree and component failure-mode analysis for Altair and Albatross.",
+  description: "Altair and Albatross at 30% design. Mostly trade studies and interface control documents, plus the preliminary drawing tree and a component failure-mode analysis.",
   src: "/rocket/aquila/aquila_pdr_presentation_2026-04-19.pdf" as string | null,
   cover: "/rocket/covers/aquila_pdr_presentation.png",
 };
@@ -260,7 +260,7 @@ export default function Aquila() {
           layout="split"
           length={0.8}
           title="Project Aquila"
-          description="RPU-2 Altair is a regeneratively cooled nitrous oxide and ethanol engine. FV01 Albatross is the flight vehicle it will carry to a 60,000+ ft target apogee. Both passed their Critical Design Review in November 2026, and we are building them now."
+          description="RPU-2 Altair is a regeneratively cooled nitrous oxide and ethanol engine, and FV01 Albatross is the rocket it will push to a 60,000+ ft target apogee. Both passed their Critical Design Review in November 2026, and we have started building them."
           background={<HeroBackdrop />}
           media={<HeroEngine />}
           footer={
@@ -283,7 +283,7 @@ export default function Aquila() {
             <RxpiSectionHeader
               sceneAt={-0.75}
               title="From Design Review to Flight"
-              description="We passed SRR in February 2026, PDR in April and the combined Critical Design and Manufacturing Readiness Review on November 6. The Altair and Albatross designs are frozen, and any change now needs an engineering change request approved by the chief engineer and program manager."
+              description="We passed SRR in February 2026, PDR in April, and the combined Critical Design and Manufacturing Readiness Review on November 6. Since CDR, changing either design takes an engineering change request signed off by the chief engineer and the program manager."
             />
 
             <div className="mt-12 sm:mt-14 compact:mt-6">
@@ -301,7 +301,7 @@ export default function Aquila() {
               <h2 className="text-rx-h3 font-semibold tracking-[-0.01em] text-rxpi-ink">Test Campaign</h2>
             </RxpiSceneItem>
             <table className="mt-5 w-full border-collapse text-left">
-              <caption className="sr-only">Project Aquila test campaign, in order, with target dates</caption>
+              <caption className="sr-only">Aquila tests and their target dates</caption>
               <thead className="max-sm:sr-only">
                 <tr className="border-y border-rxpi-ink text-sm text-rxpi-muted">
                   <th scope="col" className="w-12 py-3 pr-4 font-medium">No.</th>
@@ -330,7 +330,7 @@ export default function Aquila() {
             </table>
             <RxpiSceneItem at={0.22} from="fade">
               <p className="mt-4 text-sm text-rxpi-muted">
-                Targets from the November 2026 CDR schedule. Supplier, facility and launch-site dates are not confirmed yet.
+                These dates come from the schedule we presented at CDR. The supplier, test site and launch site dates aren&apos;t confirmed, so some of them may move.
               </p>
             </RxpiSceneItem>
           </div>
@@ -350,7 +350,7 @@ export default function Aquila() {
         >
           <RxpiAltairSection
             title="RPU-2 Altair"
-            lead="Ethanol runs through 90 helical channels in the printed chamber wall before it reaches the copper pintle injector, and a film of fuel cools the inner wall. An additive in the fuel lays down a thermal barrier coating while the engine runs."
+            lead="Before the ethanol reaches the copper pintle injector, it runs through 90 helical channels in the printed chamber wall. A film of fuel cools the inner wall too, and an additive in the ethanol deposits a thermal barrier coating during the burn."
           />
         </RxpiScene>
 
@@ -405,7 +405,7 @@ export default function Aquila() {
                 tone="dark"
                 sceneAt={-0.5}
                 title="FV01 Albatross"
-                description="Albatross is our first liquid-propellant flight vehicle: a single-stage, 8-inch rocket powered by Altair. Nitrous oxide vapor pressurizes both of its concentric propellant tanks."
+                description="Albatross is the first flight vehicle we have designed around a liquid engine. It's a single-stage, 8-inch rocket powered by Altair, and nitrous oxide vapor pressurizes both of its concentric propellant tanks."
               />
             </div>
 
@@ -441,7 +441,7 @@ export default function Aquila() {
               sceneAt={-0.5}
               label="In Build"
               title="Subscale Albatross"
-              description="A 3-inch, solid-motor version of Albatross. We are building it now to fly our dual-deploy recovery and avionics before the full-size vehicle."
+              description="A 3-inch Albatross on a solid motor. It gives our dual-deploy recovery and avionics a first flight before the full-size vehicle depends on them."
             />
             <RxpiSpecTable title="Subscale Vehicle" specs={subscaleSpecs} tone="dark" sceneAt={-0.3} />
           </div>
@@ -452,7 +452,7 @@ export default function Aquila() {
             <RxpiSectionHeader
               sceneAt={-0.55}
               title="How We Are Building It"
-              description="Manufacturing started once CDR froze the design. These are the main parts and how each one is made."
+              description="We started making parts after CDR."
             />
             <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-start lg:gap-16 compact:mt-6">
               <dl className="grid gap-x-10 border-t border-rxpi-ink sm:grid-cols-2">
@@ -484,7 +484,7 @@ export default function Aquila() {
               sceneAt={-0.55}
               label="November 6, 2026"
               title="Critical Design Review"
-              description="Each subteam lead presented their design, analysis and manufacturing plan, from the engine and fluid systems to the airframe, ground support and electronics."
+              description="Every subteam lead got up and walked the room through their part of Aquila and how they plan to build it."
             />
             <div className="mt-10 compact:mt-6">
               <RxpiGallery photos={cdrPhotos} columns={3} sceneAt={-0.25} />

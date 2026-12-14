@@ -15,7 +15,7 @@ const supporterNames = ['Rensselaer School of Engineering', 'SEDS-USA', 'Ansys',
 
 export default function RxpiSponsorCta({
   title = 'Sponsor RXPI in 2026–27',
-  description = 'Sponsors who donate $500 or more get their name or logo on our test stand during hot fire. From $1,000, donated or in material, it also goes on Albatross, and sponsors over $5,000 are invited to our design reviews.',
+  description = 'Every sponsor at $500 or more gets their name or logo on the test stand for our hot fires. At $1,000 and up, in cash or material, your name or logo also flies on Albatross. Over $5,000, we invite you to our design reviews too.',
 }: Props) {
   return (
     <section className="bg-rxpi-red text-white">
