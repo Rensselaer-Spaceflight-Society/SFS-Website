@@ -16,7 +16,7 @@ import RxpiFooter from "../components/RxpiFooter";
 import RxpiReel, { ReelPhoto } from "../components/RxpiReel";
 
 const heroReadouts = [
-  { value: "60,000", unit: "ft", label: "Albatross target apogee above ground" },
+  { value: "60,000+", unit: "ft", label: "Albatross target apogee above ground" },
   { value: "1,500", unit: "lbf", label: "Altair thrust class" },
   { value: "5", label: "Technical subteams" },
   { value: "CDR", label: "Passed November 2026, now building" },
@@ -84,7 +84,7 @@ const gates: Gate[] = [
   {
     id: "FLIGHT",
     name: "Albatross Launch at FAR",
-    purpose: "60,000 ft target apogee with dual-deploy recovery.",
+    purpose: "60,000+ ft target apogee with dual-deploy recovery.",
     date: "Target Apr 2027",
     status: "planned",
     milestone: true,
@@ -272,7 +272,7 @@ function HeroLaunch() {
               <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-rxpi-red-bright">
                 <motion.span>{phase}</motion.span>
               </p>
-              <p className="mt-3 border-t border-rxpi-night-line pt-2 text-[11.5px] tracking-[0.12em] text-rxpi-night-muted">Target apogee 60,000 ft</p>
+              <p className="mt-3 border-t border-rxpi-night-line pt-2 text-[11.5px] tracking-[0.12em] text-rxpi-night-muted">Target apogee 60,000+ ft</p>
             </motion.div>
           </div>
         </div>
@@ -447,7 +447,7 @@ export default function Rocket() {
               <RxpiSceneItem at={-0.25}>
                 <p className="mt-5 max-w-[36rem] text-pretty text-rx-lead text-rxpi-night-muted">
                   Altair burns nitrous oxide and ethanol in a printed aluminum chamber, cooled by fuel running through 90 helical
-                  channels in its wall. Albatross is the 8-inch flight vehicle it will carry to a 60,000 ft target apogee.
+                  channels in its wall. Albatross is the 8-inch flight vehicle it will carry to a 60,000+ ft target apogee.
                 </p>
               </RxpiSceneItem>
               <RxpiSceneItem at={0.3} from="fade">

@@ -21,7 +21,7 @@ import RxpiFooter from "../../components/RxpiFooter";
 const heroReadouts = [
   { value: "1,500", unit: "lbf", label: "Altair thrust class" },
   { value: "395", unit: "psia", label: "Maximum chamber pressure" },
-  { value: "60,000", unit: "ft", label: "Target apogee above ground" },
+  { value: "60,000+", unit: "ft", label: "Target apogee above ground" },
   { prefix: "Mach", value: "2.2", label: "Expected top speed" },
 ];
 
@@ -260,7 +260,7 @@ export default function Aquila() {
           layout="split"
           length={0.8}
           title="Project Aquila"
-          description="RPU-2 Altair is a regeneratively cooled nitrous oxide and ethanol engine. FV01 Albatross is the flight vehicle it will carry to a 60,000 ft target apogee. Both passed their Critical Design Review in November 2026, and we are building them now."
+          description="RPU-2 Altair is a regeneratively cooled nitrous oxide and ethanol engine. FV01 Albatross is the flight vehicle it will carry to a 60,000+ ft target apogee. Both passed their Critical Design Review in November 2026, and we are building them now."
           background={<HeroBackdrop />}
           media={<HeroEngine />}
           footer={
