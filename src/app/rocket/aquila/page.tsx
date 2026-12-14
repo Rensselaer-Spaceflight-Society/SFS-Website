@@ -497,7 +497,7 @@ export default function Aquila() {
             <RxpiSceneItem at={-0.5}>
               <h2 className="text-rx-h3 font-semibold tracking-[-0.01em] text-rxpi-ink">Reports and Slides</h2>
             </RxpiSceneItem>
-            <div className="mt-6 grid gap-5 xl:grid-cols-2">
+            <div className="mt-6 grid gap-5 xl:grid-cols-2 snug:mt-4 snug:gap-4 compact:mt-3">
               {designReport.src && (
                 <RxpiDocument
                   title={designReport.title}

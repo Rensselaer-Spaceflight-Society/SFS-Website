@@ -57,8 +57,8 @@ const budget = [
   { item: "Feed system", detail: "Concentric tanks, custom valves, hardline tubing", cost: 3570 },
   { item: "Propulsion system", detail: "Thrust chamber assembly, injector components", cost: 2300 },
   { item: "Ground support and testing equipment", detail: "Test stand, remote fill", cost: 4700 },
-  { item: "Data acquisition and electronics", detail: "Sensors and custom electronics", cost: 1295 },
-  { item: "Recovery and aerostructure", detail: "Recovery avionics and hardware, aerostructure, subscale testing", cost: 2850 },
+  { item: "Data acquisition and electronics", detail: "Pressure and temperature sensors, custom circuit boards", cost: 1295 },
+  { item: "Recovery and aerostructure", detail: "Parachutes, avionics, carbon fiber body tubes and fins, 3-inch subscale", cost: 2850 },
   { item: "Tools, consumables and propellants", detail: "Shop tools, consumables, propellant", cost: 2400 },
   { item: "Launch and travel", detail: "FAR launch fee, travel, camping, truck rentals", cost: 3700 },
 ];
@@ -119,7 +119,7 @@ const tierBenefits: { benefit: string; values: TierValue[] }[] = [
 
 // Lead for the tier section: under the heading on phones, in the table's bottom-left corner on larger screens.
 const tiersLead =
-  "Sponsorship pays for Project Aquila's hardware and for launching Albatross at Friends of Amateur Rocketry (FAR) in the Mojave Desert. Donations and material sponsorships both count toward Titanium and Inconel. Scarlet is for donations.";
+  "Sponsorship pays for Project Aquila's hardware and for our trip to launch Albatross at Friends of Amateur Rocketry (FAR) in the Mojave Desert. Scarlet is for donations, and from Titanium up, a material sponsorship counts the same as cash.";
 
 // Scene progress at which each row of the tier table fills in: the qualifying support row, then one per benefit.
 const tierRowAt = (row: number) => row * 0.06;
@@ -258,7 +258,7 @@ export default function Sponsors() {
             />
           }
           title="Sponsor RXPI"
-          description="The RPI Experimental Propulsion Initiative (RXPI) is the liquid-rocketry team of the Rensselaer Spaceflight Society. Our 2026–27 sponsorship tiers start at $500."
+          description="We build our own liquid rocket engines as RPI students in the Rensselaer Spaceflight Society. If you're an alum or your company could help, we'd love to hear from you."
           media={<HeroPlate />}
           footer={
             <div className="rx-container">
@@ -441,13 +441,13 @@ export default function Sponsors() {
             <RxpiSectionHeader
               sceneAt={-0.55}
               title="Project Aquila Budget, 2026–27"
-              description="All figures are 2026–27 estimates in US dollars."
+              description="These figures are our estimates, in US dollars."
             />
 
             {/* The ruled rows stay put; each line item is entered in turn, its bar grows to its share of the total
                 (the full track is the whole budget, so bar and percentage agree), and the total lands last */}
             <table className="w-full border-collapse text-left">
-              <caption className="sr-only">Project Aquila estimated 2026–27 budget in US dollars</caption>
+              <caption className="sr-only">Project Aquila budget by category</caption>
               <thead>
                 <tr className="border-y border-rxpi-ink text-sm text-rxpi-muted">
                   <th scope="col" className="py-3 pr-4 font-medium">Budget item</th>
@@ -522,7 +522,7 @@ export default function Sponsors() {
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.24}>
                 <p className="mt-3 max-w-[34rem] text-pretty text-rx-lead text-white">
-                  Email us with the tier you have in mind, or tell us what material you can supply.
+                  Email us with the tier you have in mind or the material you could supply. We&apos;re happy to answer questions first.
                 </p>
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.14}>

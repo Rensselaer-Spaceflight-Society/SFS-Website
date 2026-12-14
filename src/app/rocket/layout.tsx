@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | RXPI",
   },
   description:
-    "RXPI is the liquid-rocketry team of the Rensselaer Spaceflight Society at RPI. We built the RPU-1 Reliant engine and are now building Project Aquila: the Altair engine and the Albatross flight vehicle.",
+    "RXPI is the liquid-rocketry team of the Rensselaer Spaceflight Society at RPI. Project Aquila pairs the Altair engine with the Albatross rocket, and we're still testing RPU-1 Reliant, our first engine.",
 };
 
 export default function RocketLayout({

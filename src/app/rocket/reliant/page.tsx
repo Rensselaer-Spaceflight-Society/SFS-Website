@@ -42,13 +42,13 @@ const coldFlowVideo = {
 const hotFirePhotos = [
   {
     src: "/rocket/reliant/reliant_hotfire_team.jpg",
-    alt: "Thirteen RXPI members standing in a grass field behind the Reliant test stand, a gas cylinder and a white tank frame",
+    alt: "RXPI members standing in a grass field behind the Reliant test stand",
     meta: "Field site, spring 2026",
     caption: "The team at the field site with the Reliant test stand.",
   },
   {
     src: "/rocket/reliant/reliant_hotfire_crew.jpg",
-    alt: "Three RXPI members at the Reliant test stand in the field, with the SendCutSend logo on its blast shield",
+    alt: "RXPI members at the Reliant test stand in the field, with the SendCutSend logo on its blast shield",
     meta: "Field site, spring 2026",
     caption: "RXPI members at the stand on test day.",
     position: "center 4%",
@@ -61,7 +61,7 @@ const hotFirePhotos = [
   },
   {
     src: "/rocket/reliant/reliant_hotfire_2.jpg",
-    alt: "Three RXPI members in face shields and goggles preparing the Reliant test stand in a field",
+    alt: "RXPI members in face shields and goggles preparing the Reliant test stand in a field",
     meta: "Field site, spring 2026",
     caption: "RXPI members in face shields and goggles set up the stand before the hot-fire attempt.",
   },
@@ -131,10 +131,10 @@ export default function Reliant() {
         <RxpiHero
           length={0.7}
           title="RPU-1 Reliant"
-          description="Rensselaer Propulsion Unit One (RPU-1) is RPI's first liquid bipropellant rocket engine, a kerosene and nitrous oxide technology demonstrator designed by undergraduates."
+          description="Rensselaer Propulsion Unit One is RPI's first liquid bipropellant rocket engine, designed by undergraduates to burn kerosene and nitrous oxide. We built it to learn how to make and test one safely."
           image={{
             src: "/rocket/reliant/reliant_hotfire_2.jpg",
-            alt: "Three RXPI members preparing the Reliant test stand in a field",
+            alt: "RXPI members preparing the Reliant test stand in a field",
             position: "50% 60%",
           }}
           footer={
@@ -196,7 +196,7 @@ export default function Reliant() {
                   tone="dark"
                   sceneAt={-0.5}
                   title="Cold-Flow Testing"
-                  description="In a cold flow we run fluid through the feed system and injector without ignition to check valve sequencing and flow rate. We finished the campaign in fall 2025 and ran another cold flow in November 2026, ahead of the next hot fire."
+                  description="Before a hot fire we push fluid through Reliant's feed system and injector with nothing lit, to check the valve timing and measure the flow."
                 />
                 <RxpiSceneItem as="figure" at={0.02} from="wipe" className="mt-8 hidden w-full max-w-[22rem] lg:block compact:mt-5 compact:max-w-[16rem]">
                   <Image
@@ -244,7 +244,7 @@ export default function Reliant() {
             <RxpiSectionHeader
               sceneAt={-0.5}
               title="Reliant Engine Design"
-              description="Reliant burns kerosene and self-pressurizing nitrous oxide at a 300 psi chamber pressure, with no active cooling. Its graphite nozzle, wrapped in RTV silicone insulation, absorbs the heat of a short burn, and our thermal model predicts a peak nozzle wall temperature of 969 K after 5 s."
+              description="Reliant's nitrous oxide pressurizes itself, so we based the 300 psi chamber pressure on its vapor pressure at the temperatures we expect to test in. The graphite nozzle, wrapped in RTV silicone insulation, carries no coolant and takes the heat of a short burn itself. Our thermal model has its wall peaking at 969 K after 5 s."
             />
             <RxpiSpecTable title="Reliant Specifications" specs={reliantSpecs} sceneAt={-0.3} />
           </div>
@@ -272,7 +272,7 @@ export default function Reliant() {
               <RxpiDocument
                 title="RPU-1 Reliant Design Report"
                 meta="2025. PDF, 2.2&nbsp;MB"
-                description="Propellants, chamber and injector design, thermal analysis, test stand design, systems and control, and failure operations."
+                description="It starts with the propellants, chamber, injector and thermal analysis, then moves on to the test stand, controls and failure operations."
                 src="/rocket/RELIANT_DESIGNREPORT_2025.pdf"
                 cover="/rocket/covers/reliant_design_report.png"
                 sceneAt={-0.2}
@@ -292,8 +292,8 @@ export default function Reliant() {
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.3}>
                 <p className="mt-5 max-w-[36rem] text-pretty text-rx-lead text-rxpi-muted">
-                  Our current program is the RPU-2 Altair engine and the FV01 Albatross flight vehicle. Both passed their Critical
-                  Design Review in November 2026 and are in manufacturing now.
+                  Our next engine is RPU-2 Altair, and it will power the FV01 Albatross flight vehicle. Both cleared
+                  their Critical Design Review in November 2026, and manufacturing has started.
                 </p>
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.2} className="mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">

@@ -36,7 +36,7 @@ const gates: Gate[] = [
   {
     id: "SRR",
     name: "System Requirements Review",
-    purpose: "Defined what Aquila will build.",
+    purpose: "Agreed on what Aquila has to do and what we would build to do it.",
     date: "Feb 2026",
     status: "complete",
     statusText: "Passed",
@@ -45,7 +45,7 @@ const gates: Gate[] = [
   {
     id: "PDR",
     name: "Preliminary Design Review",
-    purpose: "Showed the concept works at 30% design.",
+    purpose: "At 30% design, we showed the concept works.",
     date: "Apr 2026",
     status: "complete",
     statusText: "Passed",
@@ -54,7 +54,7 @@ const gates: Gate[] = [
   {
     id: "CDR",
     name: "Critical Design Review",
-    purpose: "Froze the design at 90% and cleared it for manufacturing.",
+    purpose: "Locked the design and gave us the go-ahead to start making parts.",
     date: "Nov 2026",
     status: "complete",
     statusText: "Passed",
@@ -63,21 +63,21 @@ const gates: Gate[] = [
   {
     id: "BUILD",
     name: "Manufacturing",
-    purpose: "Printing, machining and composite layup of flight and test hardware.",
+    purpose: "Printing the chamber, machining the metal parts and laying up carbon fiber.",
     status: "current",
     statusText: "In work",
   },
   {
     id: "TRR",
     name: "Test Readiness Review",
-    purpose: "Safety gate before cold flow and hot fire.",
+    purpose: "The safety review we have to pass before any cold flow or hot fire.",
     date: "Target Jan 2027",
     status: "planned",
   },
   {
     id: "FRR",
     name: "Flight Readiness Review",
-    purpose: "Final go for launch, based on hot-fire and recovery test data.",
+    purpose: "Last sign-off before launch.",
     date: "Target Apr 2027",
     status: "planned",
   },
@@ -98,11 +98,11 @@ const practices = [
   },
   {
     title: "Responsible Engineers",
-    description: "Each major part has one named responsible engineer.",
+    description: "Each major part has one named engineer who takes it from design through testing.",
   },
   {
     title: "Test Operations",
-    description: "Test Operations writes each procedure and its go/no-go criteria, then runs the test. Any member can call a stop.",
+    description: "Test Operations writes each procedure and its go/no-go criteria, then briefs the crew and runs the test. Any member can call a stop.",
   },
 ];
 
@@ -364,7 +364,7 @@ export default function Rocket() {
           }
           title="Aim higher."
           titleClassName="font-plex-mono text-rx-display font-medium uppercase italic tracking-[-0.04em] short:text-[2.75rem]"
-          description="We are RPI's student liquid-rocketry team. We built the RPU-1 Reliant engine and are now building Project Aquila: the Altair engine and the Albatross flight vehicle."
+          description="We're RPI's student liquid-rocketry team. For Project Aquila we're building RPU-2 Altair, our second engine, and we plan to fly it on our FV01 Albatross rocket."
           background={<HeroLaunch />}
           footer={
             <div className="rx-container">
@@ -395,9 +395,8 @@ export default function Rocket() {
                 />
                 <RxpiSceneItem at={0.32}>
                   <p className="mt-6 max-w-[42rem] text-pretty text-rx-lead text-rxpi-muted snug:mt-4 compact:mt-4">
-                    Each active member is responsible for the design and testing of a flight or ground-support component. Our
-                    current program, Project Aquila, passed its Critical Design Review in November 2026 and is now in
-                    manufacturing.
+                    Now we&apos;re building Project Aquila. Some of us work on parts that will fly on Albatross, and
+                    others on the equipment that stays on the ground.
                   </p>
                 </RxpiSceneItem>
               </div>
@@ -447,11 +446,11 @@ export default function Rocket() {
               <RxpiSceneItem at={-0.25}>
                 <p className="mt-5 max-w-[36rem] text-pretty text-rx-lead text-rxpi-night-muted">
                   Altair burns nitrous oxide and ethanol in a printed aluminum chamber, cooled by fuel running through 90 helical
-                  channels in its wall. Albatross is the 8-inch flight vehicle it will carry to a 60,000+ ft target apogee.
+                  channels in its wall. It will lift the 8-inch Albatross to a 60,000+ ft target apogee.
                 </p>
               </RxpiSceneItem>
               <RxpiSceneItem at={0.3} from="fade">
-                <p className="mt-5 text-pretty text-rx-body font-medium text-rxpi-night-fg">Passed CDR in November 2026. Now in manufacturing.</p>
+                <p className="mt-5 text-pretty text-rx-body font-medium text-rxpi-night-fg">We&apos;re making parts now and aiming to launch in April 2027.</p>
               </RxpiSceneItem>
               <RxpiSceneItem at={0.4} className="mt-8">
                 <RxpiButton href="/rocket/aquila" variant="secondary" tone="dark">
@@ -498,8 +497,8 @@ export default function Rocket() {
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.1}>
                 <p className="mt-5 text-pretty text-rx-lead text-rxpi-muted">
-                  Reliant is designed for a 300 psi chamber pressure. It burns kerosene and self-pressurizing nitrous oxide, with
-                  a graphite nozzle in a stainless steel casing.
+                  Reliant runs on kerosene and self-pressurizing nitrous oxide, with a 300 psi design chamber pressure and a
+                  graphite nozzle held in a stainless steel casing.
                 </p>
               </RxpiSceneItem>
               <ul className="mt-6 space-y-1.5 text-rx-body text-rxpi-ink">
@@ -552,7 +551,7 @@ export default function Rocket() {
             </RxpiSceneItem>
             <RxpiSceneItem at={-0.3} from="fade">
               <p className="mt-4 max-w-[46rem] text-pretty text-rx-body text-rxpi-night-muted">
-                Each review has written entrance and exit criteria. Closing them opens the next phase of work.
+                We write entrance and exit criteria for each review and only move on once we meet them.
               </p>
             </RxpiSceneItem>
             <div className="mt-8 border-t-2 border-rxpi-night-fg pt-12 compact:mt-5 compact:pt-8">
@@ -589,7 +588,7 @@ export default function Rocket() {
             <RxpiSectionHeader
               sceneAt={-0.5}
               title="Subteams and Leads"
-              description="Five technical subteams design and build the hardware. Test Operations runs hazardous tests, and Systems Engineering maintains the SysML model."
+              description="Each of our five technical subteams designs and builds its own hardware. Test Operations and Systems Engineering work with all of them, and their leads are part of program leadership."
             />
 
             <div className="mt-12 grid grid-cols-2 gap-2 sm:mt-14 sm:gap-3 lg:grid-cols-5 compact:mt-10">
@@ -639,8 +638,8 @@ export default function Rocket() {
             </RxpiSceneItem>
             <RxpiSceneItem at={-0.2}>
               <p className="mt-5 max-w-[34rem] text-pretty text-rx-lead text-rxpi-night-fg/90">
-                RXPI is open to RPI students. We meet Sundays from 2:00 to 4:00 pm in Ricketts, with the five subteams working
-                across the building. New members join one of them.
+                RXPI is open to every RPI student. We meet Sundays from 2:00 to 4:00 pm in Ricketts. Come to a meeting
+                and tell us which subteams interest you, and we&apos;ll put you on one of your top choices.
               </p>
             </RxpiSceneItem>
             <RxpiSceneItem at={0.05} className="mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">

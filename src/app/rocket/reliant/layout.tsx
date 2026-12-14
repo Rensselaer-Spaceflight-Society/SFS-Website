@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "RPU-1 Reliant",
   description:
-    "RPU-1 Reliant is RPI's first liquid bipropellant rocket engine, a 300 psi kerosene and nitrous oxide technology demonstrator designed by RXPI undergraduates.",
+    "Test history and specifications of RPU-1 Reliant, RPI's first liquid bipropellant rocket engine, which RXPI undergraduates designed for kerosene and nitrous oxide at a 300 psi chamber pressure.",
 };
 
 export default function ReliantLayout({
