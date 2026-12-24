@@ -515,7 +515,7 @@ export default function Sponsors() {
           <div className="rx-container grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
             <div>
               <RxpiSceneItem at={-0.45}>
-                <p className="font-plex-mono text-rx-h2 font-medium uppercase italic tracking-[-0.04em]">Aim higher.</p>
+                <p className="font-plex-mono text-rx-h2 font-medium uppercase italic tracking-[-0.04em]">Aim Higher.</p>
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.32}>
                 <h2 className="mt-8 text-rx-h3 font-semibold">Sponsor Contact</h2>

@@ -94,7 +94,7 @@ const gates: Gate[] = [
 const practices = [
   {
     title: "System Model",
-    description: "We keep Aquila's structure, interfaces, requirements and behavior in one SysML model.",
+    description: "We're bringing Aquila's structure, interfaces, requirements and behavior together in one SysML model.",
   },
   {
     title: "Responsible Engineers",
@@ -138,13 +138,13 @@ const labPhotos: ReelPhoto[] = [
     src: "/rocket/lab/lab_stand_wiring_1.jpg",
     width: 2000,
     height: 1500,
-    alt: "Two members reach into a metal frame to wire a green relay board while others stand around them",
+    alt: "RXPI members wiring Reliant's engine-computer board on the kerosene tank frame",
   },
   {
     src: "/rocket/lab/lab_feed_assembly.jpg",
     width: 1746,
     height: 2000,
-    alt: "Two members in the lab. One holds a black tube fitted with a brass valve, pressure gauges, a braided hose and red wires",
+    alt: "RXPI members in the lab with Reliant's kerosene tank, fitted with its nitrogen vent solenoid, pressure gauges and a braided hose",
   },
   {
     src: "/rocket/st-aero.jpg",
@@ -162,7 +162,7 @@ const labPhotos: ReelPhoto[] = [
     src: "/rocket/lab/lab_stand_wiring_2.jpg",
     width: 2000,
     height: 1500,
-    alt: "Three members crouched around a metal frame. One wires a green relay board mounted on its side panel",
+    alt: "RXPI members crouched around the kerosene tank frame, wiring the engine-computer board on its side panel",
   },
   {
     src: "/rocket/rxpi_soldering.jpg",
@@ -174,7 +174,7 @@ const labPhotos: ReelPhoto[] = [
     src: "/rocket/st-sys.jpg",
     width: 2000,
     height: 1500,
-    alt: "Two members at a lab bench fitting a cable connector with a small screwdriver, next to a relay circuit board and a spool of solder",
+    alt: "Member fitting a cable connector with a small screwdriver at a lab bench, next to Reliant's engine-computer board",
   },
   {
     src: "/rocket/st-fluid.jpg",
@@ -362,7 +362,7 @@ export default function Rocket() {
               className="h-[min(clamp(4.5rem,7.5vw,8.5rem),11svh)] w-auto short:h-10"
             />
           }
-          title="Aim higher."
+          title="Aim Higher."
           titleClassName="font-plex-mono text-rx-display font-medium uppercase italic tracking-[-0.04em] short:text-[2.75rem]"
           description="We're RPI's student liquid-rocketry team. For Project Aquila we're building RPU-2 Altair, our second engine, and we plan to fly it on our FV01 Albatross rocket."
           background={<HeroLaunch />}
@@ -638,7 +638,7 @@ export default function Rocket() {
             </RxpiSceneItem>
             <RxpiSceneItem at={-0.2}>
               <p className="mt-5 max-w-[34rem] text-pretty text-rx-lead text-rxpi-night-fg/90">
-                RXPI is open to every RPI student. We meet Sundays from 2:00 to 4:00 pm in Ricketts. Come to a meeting
+                RXPI is open to every RPI student, no rocketry experience needed. We meet Sundays from 2:00 to 4:00 pm in Ricketts. Come to a meeting
                 and tell us which subteams interest you, and we&apos;ll put you on one of your top choices.
               </p>
             </RxpiSceneItem>

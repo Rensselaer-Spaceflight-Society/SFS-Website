@@ -24,7 +24,7 @@ const testLog = [
   { date: "Jan 2025", event: "Design Report First Drafted", result: "Complete" },
   { date: "2025", event: "Engine and Test Stand Built", result: "Complete" },
   { date: "Fall 2025", event: "Cold-Flow Campaign", result: "Complete" },
-  { date: "Spring 2026", event: "First Hot-Fire Attempt, Field Site", result: "Attempted" },
+  { date: "Spring 2026", event: "First Hot-Fire Attempt, Field Site", result: "Scrubbed" },
   { date: "Nov 2026", event: "Cold-Flow Check Before the Next Hot Fire", result: "Complete" },
   { date: "Early 2027", event: "Second Hot-Fire Attempt", result: "Planned" },
 ];
@@ -201,7 +201,7 @@ export default function Reliant() {
                 <RxpiSceneItem as="figure" at={0.02} from="wipe" className="mt-8 hidden w-full max-w-[22rem] lg:block compact:mt-5 compact:max-w-[16rem]">
                   <Image
                     src="/rocket/reliant/reliant_pre_cold_flow_2026-10.jpg"
-                    alt="Front panel of the Reliant test stand: the RPU-1 Reliant nameplate with RPI, Spaceflight Society, RXPI and Ansys stickers around a bolted access plate"
+                    alt="Front panel of the Reliant test stand: the RPU-1 Reliant nameplate with RPI, Spaceflight Society, RXPI and Ansys stickers around the injector plate"
                     width={1600}
                     height={1200}
                     sizes="22rem"
@@ -229,7 +229,7 @@ export default function Reliant() {
               tone="dark"
               sceneAt={-0.5}
               title="Hot-Fire Attempt, Spring 2026"
-              description="The next attempt is planned for early 2027, with a generator at the test site so we can fire in almost any weather."
+              description="We scrubbed our first hot-fire attempt in spring 2026. The next one is planned for early 2027."
             />
             {/* The four photos rise in one after another as the stage arrives and holds */}
             <div className="mt-10 compact:mt-6">
