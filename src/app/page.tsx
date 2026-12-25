@@ -93,7 +93,7 @@ export default function Home(){
                 <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 max-w-6xl">
 
                     {[
-                    { name: "Rocket Engine", href: "./rocket", time: "Sundays 2:00 - 4:00", location: "Ricketts 207", color: "from-red-500 to-orange-500" },
+                    { name: "Rocket Engine", href: "./rocket", time: "Sundays 2:00 - 4:00", location: "Ricketts", color: "from-red-500 to-orange-500" },
                     { name: "CubeSat", href: "./cubesat", time: "Sundays 2:00 - 4:00", location: "Ricketts 207", color: "from-sky-400 to-blue-600" },
                     { name: "Lunar R&D", href: "./lunar", time: "Fridays 4:00 - 6:00", location: "Ricketts 411", color: "from-emerald-400 to-green-600" },
                     { name: "Lander", href: "./lander", time: "Saturdays 12:00 - 2:00", location: "Ricketts 411", color: "from-blue-400 to-blue-950" },

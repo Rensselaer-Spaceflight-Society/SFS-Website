@@ -165,13 +165,7 @@ export default function RxpiGallery({ photos, columns = 3, tone = 'light', scene
             {(photo.caption || photo.meta) && (
               <figcaption className="mt-2.5 sm:mt-3">
                 {photo.meta && (
-                  <p
-                    className={`font-plex-mono text-[10px] uppercase tracking-[0.12em] sm:text-xs ${
-                      dark ? 'text-rxpi-night-muted' : 'text-rxpi-muted'
-                    }`}
-                  >
-                    {photo.meta}
-                  </p>
+                  <p className={`text-[13px] sm:text-sm ${dark ? 'text-rxpi-night-muted' : 'text-rxpi-muted'}`}>{photo.meta}</p>
                 )}
                 {photo.caption && (
                   <p className={`mt-1 text-pretty text-sm leading-snug sm:leading-relaxed ${dark ? 'text-rxpi-night-fg' : 'text-rxpi-ink'}`}>
@@ -202,7 +196,7 @@ export default function RxpiGallery({ photos, columns = 3, tone = 'light', scene
                 onClick={close}
               >
                 <div className="flex h-14 flex-none items-center justify-between border-b border-rxpi-night-line bg-rxpi-night-sunken px-4 sm:px-6 short:h-11">
-                  <span className="font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-night-muted">
+                  <span className="font-plex-mono text-sm tabular-nums text-rxpi-night-muted">
                     {openIdx + 1} / {photos.length}
                   </span>
                   <button
@@ -253,7 +247,7 @@ export default function RxpiGallery({ photos, columns = 3, tone = 'light', scene
                     onClick={(e) => e.stopPropagation()}
                   >
                     {active.meta && (
-                      <p className="font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-night-muted">
+                      <p className="text-sm text-rxpi-night-muted">
                         {active.meta}
                       </p>
                     )}

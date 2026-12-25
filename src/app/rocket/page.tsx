@@ -1,7 +1,7 @@
 'use client'
 import Image from "next/image";
 import { MotionValue, motion, useTransform } from "framer-motion";
-import { ArrowRight, ExternalLink, Mail } from "lucide-react";
+import { ExternalLink, Mail } from "lucide-react";
 import RxpiHero from "../components/RxpiHero";
 import RxpiSubnav from "../components/RxpiSubnav";
 import RxpiButton from "../components/RxpiButton";
@@ -11,33 +11,32 @@ import RxpiReadouts from "../components/RxpiReadouts";
 import RxpiSectionHeader from "../components/RxpiSectionHeader";
 import RxpiGateTimeline, { Gate } from "../components/RxpiGateTimeline";
 import RxpiCrosshairs from "../components/RxpiCrosshairs";
-import RxpiTitleBlock from "../components/RxpiTitleBlock";
 import RxpiSponsorCta from "../components/RxpiSponsorCta";
 import RxpiFooter from "../components/RxpiFooter";
 import RxpiReel, { ReelPhoto } from "../components/RxpiReel";
 
 const heroReadouts = [
-  { value: "60,000", unit: "ft", label: "Albatross target apogee (AGL)" },
-  { value: "7", unit: "kN", label: "Altair design thrust" },
+  { value: "60,000+", unit: "ft", label: "Albatross target apogee above ground" },
+  { value: "1,500", unit: "lbf", label: "Altair thrust class" },
   { value: "5", label: "Technical subteams" },
-  { value: "CDR", label: "Aquila review in work" },
+  { value: "CDR", label: "Passed November 2026, now building" },
 ];
 
 const facts = [
   { label: "Parent organization", value: "Rensselaer Spaceflight Society" },
-  { label: "Current program", value: "Project Aquila" },
+  { label: "Current program", value: "Project Aquila, in manufacturing" },
   { label: "Subteams", value: "5 technical, plus test operations and systems engineering" },
   { label: "Planned launch site", value: "Friends of Amateur Rocketry (FAR), Mojave Desert" },
 ];
 
-// Update status and dates here as Aquila moves through its gates.
+// Update status and dates here as Aquila moves through its gates. Planned dates are CDR planning targets.
 // Purposes, criteria counts and analyses come from the charter's lifecycle table, the SRR, PDR and CDR gate
-// criteria sheets and the SRR and PDR review decks. CDR also covers manufacturing readiness (formerly FDR).
+// criteria sheets and the review decks. CDR also covered manufacturing readiness (formerly FDR).
 const gates: Gate[] = [
   {
     id: "SRR",
     name: "System Requirements Review",
-    purpose: "Defined what Aquila will build.",
+    purpose: "Agreed on what Aquila has to do and what we would build to do it.",
     date: "Feb 2026",
     status: "complete",
     statusText: "Passed",
@@ -46,8 +45,8 @@ const gates: Gate[] = [
   {
     id: "PDR",
     name: "Preliminary Design Review",
-    purpose: "Showed the concept works at 30% design.",
-    date: "Spring 2026",
+    purpose: "At 30% design, we showed the concept works.",
+    date: "Apr 2026",
     status: "complete",
     statusText: "Passed",
     facts: ["48 gate criteria", "ICDs baselined"],
@@ -55,26 +54,38 @@ const gates: Gate[] = [
   {
     id: "CDR",
     name: "Critical Design Review",
-    purpose: "Freezes the design at 90% and clears it for manufacturing.",
+    purpose: "Locked the design and gave us the go-ahead to start making parts.",
+    date: "Nov 2026",
+    status: "complete",
+    statusText: "Passed",
+    facts: ["37 gate criteria", "Included manufacturing readiness"],
+  },
+  {
+    id: "BUILD",
+    name: "Manufacturing",
+    purpose: "Printing the chamber, machining the metal parts and laying up carbon fiber.",
     status: "current",
-    facts: ["37 gate criteria", "Includes manufacturing readiness"],
+    statusText: "In work",
   },
   {
     id: "TRR",
     name: "Test Readiness Review",
-    purpose: "Safety gate before any high-pressure or cryogenic test.",
+    purpose: "The safety review we have to pass before any cold flow or hot fire.",
+    date: "Target Jan 2027",
     status: "planned",
   },
   {
     id: "FRR",
     name: "Flight Readiness Review",
-    purpose: "Final go for launch, based on hot-fire and recovery test data.",
+    purpose: "Last sign-off before launch.",
+    date: "Target Apr 2027",
     status: "planned",
   },
   {
     id: "FLIGHT",
-    name: "Albatross launch at FAR",
-    purpose: "60,000 ft target apogee with dual-deploy recovery.",
+    name: "Albatross Launch at FAR",
+    purpose: "60,000+ ft target apogee with dual-deploy recovery.",
+    date: "Target Apr 2027",
     status: "planned",
     milestone: true,
   },
@@ -82,22 +93,22 @@ const gates: Gate[] = [
 
 const practices = [
   {
-    title: "System model",
-    description: "We keep Aquila's structure, interfaces, requirements and behavior in one SysML model.",
+    title: "System Model",
+    description: "We're bringing Aquila's structure, interfaces, requirements and behavior together in one SysML model.",
   },
   {
-    title: "Responsible engineers",
-    description: "Each major part has one named responsible engineer.",
+    title: "Responsible Engineers",
+    description: "Each major part has one named engineer who takes it from design through testing.",
   },
   {
-    title: "Test operations",
-    description: "Test Operations writes each procedure and its go/no-go criteria, then runs the test. Any member can call a stop.",
+    title: "Test Operations",
+    description: "Test Operations writes each procedure and its go/no-go criteria, then briefs the crew and runs the test. Any member can call a stop.",
   },
 ];
 
 const processReadouts = [
-  { value: "184", label: "Tracked requirements · Sep 2026" },
-  { value: "252", label: "Scheduled tasks · Sep 2026" },
+  { value: "184", label: "Requirements tracked at CDR" },
+  { value: "252", label: "Tasks in the baseline schedule" },
 ];
 
 const subteamsJson = [
@@ -127,13 +138,13 @@ const labPhotos: ReelPhoto[] = [
     src: "/rocket/lab/lab_stand_wiring_1.jpg",
     width: 2000,
     height: 1500,
-    alt: "Two members reach into a metal frame to wire a green relay board while others stand around them",
+    alt: "RXPI members wiring Reliant's engine-computer board on the kerosene tank frame",
   },
   {
     src: "/rocket/lab/lab_feed_assembly.jpg",
     width: 1746,
     height: 2000,
-    alt: "Two members in the lab. One holds a black tube fitted with a brass valve, pressure gauges, a braided hose and red wires",
+    alt: "RXPI members in the lab with Reliant's kerosene tank, fitted with its nitrogen vent solenoid, pressure gauges and a braided hose",
   },
   {
     src: "/rocket/st-aero.jpg",
@@ -151,7 +162,7 @@ const labPhotos: ReelPhoto[] = [
     src: "/rocket/lab/lab_stand_wiring_2.jpg",
     width: 2000,
     height: 1500,
-    alt: "Three members crouched around a metal frame. One wires a green relay board mounted on its side panel",
+    alt: "RXPI members crouched around the kerosene tank frame, wiring the engine-computer board on its side panel",
   },
   {
     src: "/rocket/rxpi_soldering.jpg",
@@ -163,7 +174,7 @@ const labPhotos: ReelPhoto[] = [
     src: "/rocket/st-sys.jpg",
     width: 2000,
     height: 1500,
-    alt: "Two members at a lab bench fitting a cable connector with a small screwdriver, next to a relay circuit board and a spool of solder",
+    alt: "Member fitting a cable connector with a small screwdriver at a lab bench, next to Reliant's engine-computer board",
   },
   {
     src: "/rocket/st-fluid.jpg",
@@ -175,10 +186,9 @@ const labPhotos: ReelPhoto[] = [
 
 // Hero background: a launch played by scrolling. The engine lights with a glow and a rumble, smoke rolls
 // off the pad, then Albatross climbs away faster and faster on its flame and exhaust column while a
-// readout counts up to the target apogee and the Altair drawing behind tilts away.
+// readout counts up to the target apogee and the drawing of Altair's cooling channels behind it drifts back.
 function HeroLaunch() {
   const artScale = useSceneValue([0, 1], [1, 1.2], 1);
-  const artRotate = useSceneValue([0, 1], [0, -8], 0);
   const artY = useSceneValue([0.15, 1], ["0%", "8%"], "0%");
   // Held down while it lights, then an accelerating climb out of frame
   const rocketY = useSceneValue(
@@ -199,16 +209,16 @@ function HeroLaunch() {
       <div className="absolute inset-x-0 bottom-0 top-[var(--rx-bars)]">
         <div className="rx-container flex h-full items-center justify-end">
           <motion.div
-            style={{ scale: artScale, rotate: artRotate, y: artY }}
-            className="mr-[8%] w-[min(40rem,70vw)] md:mr-[14%] md:w-[min(40rem,46vw)] 3xl:w-[651px] short:hidden"
+            style={{ scale: artScale, y: artY }}
+            className="mr-[6%] w-[min(48rem,80vw)] md:mr-[10%] md:w-[min(50rem,56vw)] short:hidden"
           >
             <Image
-              src="/rocket/aquila/altair_lineart_white.png"
+              src="/rocket/aquila/altair_cooling_channels_lines.png"
               alt=""
-              width={651}
-              height={830}
+              width={1316}
+              height={860}
               priority
-              className="h-auto max-h-full w-full object-contain opacity-[0.12] md:opacity-[0.2]"
+              className="h-auto max-h-full w-full object-contain opacity-[0.12] md:opacity-[0.18]"
             />
           </motion.div>
         </div>
@@ -262,7 +272,7 @@ function HeroLaunch() {
               <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-rxpi-red-bright">
                 <motion.span>{phase}</motion.span>
               </p>
-              <p className="mt-3 border-t border-rxpi-night-line pt-2 text-[11.5px] tracking-[0.12em] text-rxpi-night-muted">Target apogee 60,000 ft</p>
+              <p className="mt-3 border-t border-rxpi-night-line pt-2 text-[11.5px] tracking-[0.12em] text-rxpi-night-muted">Target apogee 60,000+ ft</p>
             </motion.div>
           </div>
         </div>
@@ -298,22 +308,21 @@ function PadSmoke({ index }: { index: number }) {
   );
 }
 
-// The exploded Altair render swings into its final angle as the Aquila scene arrives.
+// The exploded Altair render settles to full size as the Aquila scene arrives.
 function AquilaRender() {
-  const scale = useSceneValue([-0.35, 0.45], [0.86, 1]);
-  const rotate = useSceneValue([-0.35, 0.45], [-8, 0]);
+  const scale = useSceneValue([-0.35, 0.45], [0.9, 1]);
 
   return (
     <motion.div
-      style={{ scale, rotate }}
-      className="relative mx-auto aspect-[877/755] w-full max-w-[min(100%,calc((100svh-14rem)*877/755))] short:max-w-[22rem]"
+      style={{ scale }}
+      className="relative mx-auto aspect-[1514/810] w-full max-w-[min(100%,calc((100svh-14rem)*1514/810))] border border-rxpi-night-line short:max-w-[24rem]"
     >
       <Image
-        src="/rocket/aquila/altair_exploded.png"
-        alt="Exploded render of the RPU-2 Altair engine: injector manifold, copper pintle injector and printed combustion chamber"
+        src="/rocket/aquila/altair_exploded_cdr.jpg"
+        alt="Exploded render of the RPU-2 Altair engine as reviewed at CDR: printed combustion chamber, aluminum manifold, copper pintle and fittings"
         fill
         sizes="(min-width: 1024px) 55vw, 100vw"
-        className="object-contain"
+        className="object-cover"
       />
     </motion.div>
   );
@@ -353,9 +362,9 @@ export default function Rocket() {
               className="h-[min(clamp(4.5rem,7.5vw,8.5rem),11svh)] w-auto short:h-10"
             />
           }
-          title="Aim higher."
+          title="Aim Higher."
           titleClassName="font-plex-mono text-rx-display font-medium uppercase italic tracking-[-0.04em] short:text-[2.75rem]"
-          description="We are RPI's student liquid-rocketry team. We built the RPU-1 Reliant engine and are designing Project Aquila: the Altair engine and the Albatross flight vehicle."
+          description="We're RPI's student liquid-rocketry team. For Project Aquila we're building RPU-2 Altair, our second engine, and we plan to fly it on our FV01 Albatross rocket."
           background={<HeroLaunch />}
           footer={
             <div className="rx-container">
@@ -363,7 +372,7 @@ export default function Rocket() {
             </div>
           }
         >
-          <RxpiButton href="/rocket/aquila" tone="dark" icon={ArrowRight} block>
+          <RxpiButton href="/rocket/aquila" tone="dark" block>
             See Project Aquila
           </RxpiButton>
           <RxpiButton href="#join" variant="secondary" tone="dark" block>
@@ -376,15 +385,8 @@ export default function Rocket() {
             <h2 className="sr-only">About RXPI</h2>
             <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
               <div>
-                <RxpiSceneItem at={-0.55} from="fade">
-                  <p className="flex items-center gap-3 font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-muted sm:text-[13px]">
-                    <span className="h-2 w-2 flex-none bg-rxpi-red" aria-hidden />
-                    <span className="flex-none">01 · About</span>
-                    <span className="h-px flex-1 bg-rxpi-ink/15" aria-hidden />
-                  </p>
-                </RxpiSceneItem>
                 <RxpiSceneText
-                  className="mt-6 max-w-[30ch] text-balance text-rx-statement font-medium tracking-[-0.015em] text-rxpi-ink snug:mt-4 compact:mt-4 compact:max-w-[36ch] compact:text-[length:min(var(--text-rx-statement),5svh)]"
+                  className="max-w-[30ch] text-balance text-rx-statement font-medium tracking-[-0.015em] text-rxpi-ink snug:mt-4 compact:mt-4 compact:max-w-[36ch] compact:text-[length:min(var(--text-rx-statement),5svh)]"
                   dim="rgba(22,19,15,0.5)"
                   ink="#16130f"
                   start={-0.4}
@@ -393,9 +395,8 @@ export default function Rocket() {
                 />
                 <RxpiSceneItem at={0.32}>
                   <p className="mt-6 max-w-[42rem] text-pretty text-rx-lead text-rxpi-muted snug:mt-4 compact:mt-4">
-                    Each active member is responsible for the design and testing of a flight or ground-support component. Our
-                    current program is Project Aquila: the Altair engine and Albatross, our first liquid-propellant flight
-                    vehicle. The program is in Critical Design Review.
+                    Now we&apos;re building Project Aquila. Some of us work on parts that will fly on Albatross, and
+                    others on the equipment that stays on the ground.
                   </p>
                 </RxpiSceneItem>
               </div>
@@ -414,16 +415,14 @@ export default function Rocket() {
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="mt-3 font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-muted sm:text-xs">
-                  RXPI members with the RPU-1 Reliant test stand
-                </figcaption>
+                <figcaption className="mt-3 text-sm text-rxpi-muted">RXPI members with the RPU-1 Reliant test stand.</figcaption>
               </RxpiSceneItem>
             </div>
 
             <dl className="mt-10 grid gap-px border-y border-rxpi-ink bg-rxpi-line sm:grid-cols-2 xl:grid-cols-4 snug:mt-7 compact:mt-6">
               {facts.map((fact, i) => (
                 <div key={fact.label} className="bg-rxpi-paper py-5 sm:px-6 sm:max-xl:odd:pl-0 xl:first:pl-0">
-                  <RxpiSceneItem as="dt" at={0.42 + i * 0.06} from="fade" className="font-plex-mono text-[11.5px] font-medium uppercase tracking-[0.12em] text-rxpi-muted sm:text-xs">
+                  <RxpiSceneItem as="dt" at={0.42 + i * 0.06} from="fade" className="text-sm text-rxpi-muted">
                     {fact.label}
                   </RxpiSceneItem>
                   <RxpiSceneItem as="dd" at={0.42 + i * 0.06} from="fall" className="mt-2 text-rx-body font-medium text-rxpi-ink">
@@ -435,29 +434,26 @@ export default function Rocket() {
           </div>
         </RxpiScene>
 
-        <RxpiScene id="aquila" length={0.7} until={0.52} padded={false} transition="aperture" label="Project Aquila" className="bg-rxpi-night text-rxpi-night-fg" decor={<RxpiCrosshairs />}>
+        <RxpiScene id="aquila" length={0.7} until={0.52} padded={false} transition="aperture" label="Project Aquila" className="bg-rxpi-night text-rxpi-night-fg">
           <div className="grid items-center lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:rx-pad-start">
             <div className="rx-container order-2 pb-[clamp(3.5rem,8vw,6rem)] pt-4 lg:order-1 lg:mx-0 lg:max-w-none lg:px-0 lg:py-12 lg:pr-4">
               <RxpiSceneItem at={-0.5} from="left">
-                <p className="font-plex-mono text-xs font-semibold uppercase tracking-[0.3em] text-rxpi-red-bright sm:text-[13px]">Project Aquila</p>
+                <p className="text-sm font-medium text-rxpi-night-muted sm:text-[15px]">Project Aquila</p>
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.4}>
-                <h2 className="mt-5 text-balance text-rx-h2 font-semibold tracking-[-0.02em]">RPU-2 Altair and FV01 Albatross</h2>
+                <h2 className="mt-3 text-balance text-rx-h2 font-semibold tracking-[-0.02em]">RPU-2 Altair and FV01 Albatross</h2>
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.25}>
                 <p className="mt-5 max-w-[36rem] text-pretty text-rx-lead text-rxpi-night-muted">
-                  Altair burns nitrous oxide and ethanol in a DMLS-printed aluminum combustion chamber cooled by the ethanol.
-                  Albatross is the flight vehicle we are designing around it, with a 60,000 ft AGL target apogee.
+                  Altair burns nitrous oxide and ethanol in a printed aluminum chamber, cooled by fuel running through 90 helical
+                  channels in its wall. It will lift the 8-inch Albatross to a 60,000+ ft target apogee.
                 </p>
               </RxpiSceneItem>
-              <RxpiSceneItem at={0.3} from="pop" className="mt-6 w-fit">
-                <p className="inline-flex items-center gap-2 border border-rxpi-night-fg/40 px-2.5 py-1.5 font-plex-mono text-[11.5px] uppercase tracking-[0.12em]">
-                  <span className="h-2 w-2 bg-rxpi-red" aria-hidden />
-                  SRR passed · PDR passed · CDR in work
-                </p>
+              <RxpiSceneItem at={0.3} from="fade">
+                <p className="mt-5 text-pretty text-rx-body font-medium text-rxpi-night-fg">We&apos;re making parts now and aiming to launch in April 2027.</p>
               </RxpiSceneItem>
               <RxpiSceneItem at={0.4} className="mt-8">
-                <RxpiButton href="/rocket/aquila" variant="secondary" tone="dark" icon={ArrowRight}>
+                <RxpiButton href="/rocket/aquila" variant="secondary" tone="dark">
                   See Project Aquila
                 </RxpiButton>
               </RxpiSceneItem>
@@ -467,14 +463,6 @@ export default function Rocket() {
               <div className="relative mx-auto w-full max-w-[60rem] px-[var(--rx-gutter)] pb-6 pt-14 lg:px-12 lg:py-14">
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_40%_at_50%_78%,rgba(255,255,255,0.08),transparent_70%)]" aria-hidden />
                 <AquilaRender />
-                <RxpiSceneItem at={0.52} from="fall" className="relative mt-4 hidden sm:block lg:absolute lg:bottom-8 lg:right-8 lg:mt-0">
-                  <RxpiTitleBlock
-                    rows={[
-                      ["Article", "RPU-2 Altair"],
-                      ["View", "Exploded render"],
-                    ]}
-                  />
-                </RxpiSceneItem>
               </div>
             </div>
           </div>
@@ -497,39 +485,29 @@ export default function Rocket() {
                   className="object-cover"
                 />
               </div>
-              <figcaption className="mt-3 font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-muted sm:text-xs">
-                RPU-1 Reliant at the field site · spring 2026
-              </figcaption>
+              <figcaption className="mt-3 text-sm text-rxpi-muted">RPU-1 Reliant at the field site, spring 2026.</figcaption>
             </RxpiSceneItem>
 
             <div>
               <RxpiSceneItem at={-0.35} from="right">
-                <p className="font-plex-mono text-xs font-semibold uppercase tracking-[0.3em] text-rxpi-red sm:text-[13px]">RPU-1 Reliant</p>
+                <p className="text-sm font-medium text-rxpi-muted sm:text-[15px]">RPU-1 Reliant</p>
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.25}>
-                <h2 className="mt-5 text-balance text-rx-h2 font-semibold tracking-[-0.02em] text-rxpi-ink">Our first liquid rocket engine</h2>
+                <h2 className="mt-3 text-balance text-rx-h2 font-semibold tracking-[-0.02em] text-rxpi-ink">Our First Liquid Rocket Engine</h2>
               </RxpiSceneItem>
               <RxpiSceneItem at={-0.1}>
                 <p className="mt-5 text-pretty text-rx-lead text-rxpi-muted">
-                  Reliant is designed for a 300 psi chamber pressure. It burns kerosene and self-pressurizing nitrous oxide, with
-                  a graphite nozzle in a stainless steel casing.
+                  Reliant runs on kerosene and self-pressurizing nitrous oxide, with a 300 psi design chamber pressure and a
+                  graphite nozzle held in a stainless steel casing.
                 </p>
               </RxpiSceneItem>
-              <RxpiSceneItem at={0.1} from="fade">
-                <p className="mt-6 font-plex-mono text-xs uppercase tracking-[0.12em] text-rxpi-ink">10 sensors · 500+ ft operator standoff</p>
-              </RxpiSceneItem>
-              <div className="mt-4 flex flex-wrap gap-2 font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-ink">
-                <RxpiSceneItem as="span" at={0.2} from="pop" className="inline-flex items-center gap-2 border border-rxpi-ink/40 px-2.5 py-1.5">
-                  <span className="h-2 w-2 bg-rxpi-green" aria-hidden />
-                  Cold flow · fall 2025
-                </RxpiSceneItem>
-                <RxpiSceneItem as="span" at={0.28} from="pop" className="inline-flex items-center gap-2 border border-rxpi-ink/40 px-2.5 py-1.5">
-                  <span className="h-2 w-2 bg-rxpi-ink" aria-hidden />
-                  Hot-fire attempt · spring 2026
-                </RxpiSceneItem>
-              </div>
+              <ul className="mt-6 space-y-1.5 text-rx-body text-rxpi-ink">
+                <RxpiSceneItem as="li" at={0.1} from="fade">Cold flows in fall 2025 and November 2026</RxpiSceneItem>
+                <RxpiSceneItem as="li" at={0.18} from="fade">First hot-fire attempt in spring 2026</RxpiSceneItem>
+                <RxpiSceneItem as="li" at={0.26} from="fade">Next hot fire planned for early 2027</RxpiSceneItem>
+              </ul>
               <RxpiSceneItem at={0.38} className="mt-8">
-                <RxpiButton href="/rocket/reliant" variant="secondary" icon={ArrowRight}>
+                <RxpiButton href="/rocket/reliant" variant="secondary">
                   See Reliant test history
                 </RxpiButton>
               </RxpiSceneItem>
@@ -537,13 +515,12 @@ export default function Rocket() {
           </div>
         </RxpiScene>
 
-        <RxpiScene id="process" length={0.6} until={0.05} className="bg-rxpi-night text-rxpi-night-fg">
+        <RxpiScene id="process" length={0.6} until={0.05} transition="slate" label="How We Work" className="bg-rxpi-night text-rxpi-night-fg">
           <div className="rx-container grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
             <RxpiSectionHeader
               tone="dark"
               sceneAt={-0.5}
-              label="02 · How we work"
-              title="Review gates and requirements"
+              title="Review Gates and Requirements"
               description="We run Project Aquila on a lifecycle adapted from NASA's systems engineering standard, NPR 7123.1."
             />
             <figure className="mx-auto w-full max-w-[min(100%,calc((100svh-12rem)*4/3))] lg:mx-0">
@@ -557,26 +534,24 @@ export default function Rocket() {
                 />
               </RxpiSceneItem>
               {/* The caption lands once the stage holds */}
-              <RxpiSceneItem as="figcaption" at={0.05} from="fade" className="mt-3 font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-night-muted sm:text-xs">
-                Safety and testing presentation
+              <RxpiSceneItem as="figcaption" at={0.05} from="fade" className="mt-3 text-sm text-rxpi-night-muted">
+                A safety and testing presentation.
               </RxpiSceneItem>
             </figure>
           </div>
         </RxpiScene>
 
-        <RxpiScene length={1} until={0.5} transition="shutter" label="Review gates" className="bg-rxpi-night text-rxpi-night-fg" decor={<RxpiCrosshairs />}>
+        <RxpiScene length={1} until={0.5} transition="shutter" label="Review Gates" className="bg-rxpi-night text-rxpi-night-fg">
           <div className="rx-container">
             <RxpiSceneItem at={-0.5} from="left">
-              <p className="font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-night-muted sm:text-[13px]">
-                Project Aquila
-              </p>
+              <p className="text-sm font-medium text-rxpi-night-muted sm:text-[15px]">Project Aquila</p>
             </RxpiSceneItem>
             <RxpiSceneItem at={-0.4}>
-              <h2 className="mt-3 text-rx-h2 font-semibold tracking-[-0.02em]">Review gates</h2>
+              <h2 className="mt-3 text-rx-h2 font-semibold tracking-[-0.02em]">Review Gates</h2>
             </RxpiSceneItem>
             <RxpiSceneItem at={-0.3} from="fade">
               <p className="mt-4 max-w-[46rem] text-pretty text-rx-body text-rxpi-night-muted">
-                Each review has written entrance and exit criteria. Closing them opens the next phase of work.
+                We write entrance and exit criteria for each review and only move on once we meet them.
               </p>
             </RxpiSceneItem>
             <div className="mt-8 border-t-2 border-rxpi-night-fg pt-12 compact:mt-5 compact:pt-8">
@@ -585,19 +560,17 @@ export default function Rocket() {
           </div>
         </RxpiScene>
 
-        <RxpiScene length={0.8} until={0.45} transition="plotter" label="How we run Project Aquila" className="bg-rxpi-night text-rxpi-night-fg">
+        <RxpiScene length={0.8} until={0.45} transition="plotter" label="How We Run Project Aquila" className="bg-rxpi-night text-rxpi-night-fg">
           <div className="rx-container">
             <RxpiSceneItem at={-0.5} from="fade">
-              <p className="font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-night-muted sm:text-[13px]">
-                How we run Project Aquila
-              </p>
+              <h2 className="text-rx-h3 font-semibold tracking-[-0.01em] text-rxpi-night-fg">How We Run Project Aquila</h2>
             </RxpiSceneItem>
 
             <div className="mt-8 grid gap-px border-y border-rxpi-night-line bg-rxpi-night-line md:grid-cols-3">
               {practices.map((practice, i) => (
                 <div key={practice.title} className="bg-rxpi-night py-8 md:px-8 md:first:pl-0">
                   <RxpiSceneItem at={-0.3 + i * 0.1} from="fall">
-                    <h3 className="text-rx-h3 font-semibold tracking-[-0.01em] text-rxpi-night-fg">{practice.title}</h3>
+                    <h3 className="text-lg font-semibold text-rxpi-night-fg">{practice.title}</h3>
                     <p className="mt-3 text-pretty text-rx-body text-rxpi-night-muted">{practice.description}</p>
                   </RxpiSceneItem>
                 </div>
@@ -610,13 +583,12 @@ export default function Rocket() {
           </div>
         </RxpiScene>
 
-        <RxpiScene id="team" length={1} until={0.63} className="bg-rxpi-paper">
+        <RxpiScene id="team" length={1} until={0.63} transition="slate" label="Team" className="bg-rxpi-paper">
           <div className="rx-container">
             <RxpiSectionHeader
               sceneAt={-0.5}
-              label="03 · Team"
-              title="Subteams and leads"
-              description="Five technical subteams design and build the hardware. Test Operations runs hazardous tests, and Systems Engineering maintains the SysML model."
+              title="Subteams and Leads"
+              description="Each of our five technical subteams designs and builds its own hardware. Test Operations and Systems Engineering work with all of them, and their leads are part of program leadership."
             />
 
             <div className="mt-12 grid grid-cols-2 gap-2 sm:mt-14 sm:gap-3 lg:grid-cols-5 compact:mt-10">
@@ -625,27 +597,23 @@ export default function Rocket() {
                   key={subteam.title}
                   at={-0.1 + i * 0.08}
                   from="fall"
-                  className="flex flex-col border border-rxpi-line bg-rxpi-raised max-lg:last:col-span-2"
+                  className="flex flex-col border-t-2 border-rxpi-red bg-rxpi-raised p-3 sm:p-4 max-lg:last:col-span-2"
                 >
-                  <h3 className="bg-rxpi-red px-3 py-3 font-plex-mono text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white sm:px-4 sm:text-[13px] sm:tracking-[0.14em]">
-                    {subteam.title}
-                  </h3>
-                  <div className="flex flex-1 flex-col p-3 sm:p-4">
-                    <p className="font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-muted">Lead</p>
-                    <p className="mt-1 text-sm font-medium text-rxpi-ink sm:text-base">{subteam.lead}</p>
-                  </div>
+                  <h3 className="font-semibold text-rxpi-ink">{subteam.title}</h3>
+                  <p className="mt-3 text-sm text-rxpi-muted">Lead</p>
+                  <p className="text-sm font-medium text-rxpi-ink sm:text-base">{subteam.lead}</p>
                 </RxpiSceneItem>
               ))}
             </div>
 
             <div className="mt-14 compact:mt-10">
               <RxpiSceneItem at={0.4} from="fade">
-                <p className="font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-muted sm:text-[13px]">Program leadership</p>
+                <h3 className="text-sm font-medium text-rxpi-muted sm:text-[15px]">Program Leadership</h3>
               </RxpiSceneItem>
               <dl className="mt-4 grid gap-px border-y border-rxpi-ink bg-rxpi-line sm:grid-cols-2 lg:grid-cols-4">
                 {leadership.map((person, i) => (
                   <div key={person.name} className="flex flex-col-reverse justify-end bg-rxpi-paper py-4 sm:px-5 sm:max-lg:odd:pl-0 lg:first:pl-0">
-                    <RxpiSceneItem as="dt" at={0.45 + i * 0.06} from="fade" className="mt-1 font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-muted sm:text-xs">
+                    <RxpiSceneItem as="dt" at={0.45 + i * 0.06} from="fade" className="mt-1 text-sm text-rxpi-muted">
                       {person.role}
                     </RxpiSceneItem>
                     <RxpiSceneItem as="dd" at={0.45 + i * 0.06} className="font-medium text-rxpi-ink">
@@ -659,25 +627,19 @@ export default function Rocket() {
         </RxpiScene>
 
         {/* The stage holds while scrolling slides the row of lab photos across it */}
-        <RxpiScene length={3} transition="columns" label="In the lab" className="bg-rxpi-paper">
-          <RxpiReel label="In the lab" photos={labPhotos} />
+        <RxpiScene length={3} transition="columns" label="In the Lab" className="bg-rxpi-paper">
+          <RxpiReel label="In the Lab" photos={labPhotos} />
         </RxpiScene>
 
-        <RxpiScene id="join" length={0.6} until={0.4} className="isolate bg-rxpi-night text-rxpi-night-fg" decor={<JoinBackdrop />}>
+        <RxpiScene id="join" length={0.6} until={0.4} transition="slate" label="Join" className="isolate bg-rxpi-night text-rxpi-night-fg" decor={<JoinBackdrop />}>
           <div className="rx-container flex min-h-[clamp(14rem,40svh,28rem)] flex-col justify-center">
-            <RxpiSceneItem at={-0.45} from="left">
-              <p className="flex items-center gap-3 font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-night-fg sm:text-[13px]">
-                <span className="h-2 w-2 flex-none bg-rxpi-red" aria-hidden />
-                04 · Join
-              </p>
-            </RxpiSceneItem>
             <RxpiSceneItem at={-0.35}>
-              <h2 className="mt-5 text-rx-h2 font-semibold tracking-[-0.02em]">Join RXPI</h2>
+              <h2 className="text-rx-h2 font-semibold tracking-[-0.02em]">Join RXPI</h2>
             </RxpiSceneItem>
             <RxpiSceneItem at={-0.2}>
               <p className="mt-5 max-w-[34rem] text-pretty text-rx-lead text-rxpi-night-fg/90">
-                RXPI is open to RPI students. We meet Sundays from 2:00 to 4:00 pm in Ricketts 207, and new members join one of
-                the five subteams.
+                RXPI is open to every RPI student, no rocketry experience needed. We meet Sundays from 2:00 to 4:00 pm in Ricketts. Come to a meeting
+                and tell us which subteams interest you, and we&apos;ll put you on one of your top choices.
               </p>
             </RxpiSceneItem>
             <RxpiSceneItem at={0.05} className="mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
@@ -694,7 +656,7 @@ export default function Rocket() {
         <RxpiSponsorCta />
       </main>
 
-      <RxpiFooter showTagline={false} />
+      <RxpiFooter />
     </div>
   );
 }

@@ -90,12 +90,7 @@ export default function RxpiHero({
           <div className="mb-8 sm:mb-10 compact:mb-5 short:mb-4">{logo}</div>
         ))}
       {kicker && (
-        <p
-          className={`mb-4 flex items-center gap-3 font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] sm:mb-5 sm:text-[13px] short:hidden ${
-            image ? 'text-rxpi-night-fg' : 'text-rxpi-night-muted'
-          }`}
-        >
-          <span className="h-2 w-2 flex-none bg-rxpi-red" aria-hidden />
+        <p className={`mb-4 text-sm font-medium sm:mb-5 sm:text-[15px] short:hidden ${image ? 'text-rxpi-night-fg' : 'text-rxpi-night-muted'}`}>
           {kicker}
         </p>
       )}

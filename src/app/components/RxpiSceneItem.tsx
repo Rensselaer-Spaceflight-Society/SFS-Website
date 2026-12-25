@@ -49,6 +49,7 @@ function transitionFor(preset: ScenePreset, delay: number): Transition {
 
 const tags = {
   div: motion.div,
+  li: motion.li,
   figure: motion.figure,
   span: motion.span,
   figcaption: motion.figcaption,

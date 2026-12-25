@@ -9,7 +9,7 @@ import 'lenis/dist/lenis.css';
 // dialogs (the PDF preview and the photo viewer) scroll on their own, and reduced motion turns it off.
 export default function RxpiSmoothScroll() {
   useEffect(() => {
-    const roomy = window.matchMedia('(min-width: 768px) and (min-height: 600px)');
+    const roomy = window.matchMedia('(min-width: 768px) and (min-height: 541px)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let lenis: Lenis | null = null;
 

@@ -6,6 +6,9 @@ const basePath = isProd ? '' : ''
 
 const nextConfig: NextConfig = {
   output: 'export',
+  // Emit each route as <route>/index.html so Apache serves it when a
+  // same-named asset folder exists in public/ (e.g. /rocket)
+  trailingSlash: true,
   images: {
     unoptimized: true,
   },

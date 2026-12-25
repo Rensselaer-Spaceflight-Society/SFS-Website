@@ -28,5 +28,8 @@ yarn-error.log*
 # Folders
 build/
 
+# Altair 3D model and section stills: kept out of the public repo until the team signs off on publishing them
+/public/rocket/aquila/3d/
+
 # TypeScript incremental build cache
 *.tsbuildinfo

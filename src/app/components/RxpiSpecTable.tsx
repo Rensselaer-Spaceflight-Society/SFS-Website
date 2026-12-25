@@ -24,13 +24,7 @@ export default function RxpiSpecTable({ title, specs, tone = 'light', sceneAt }:
     <div>
       {title && (
         <RxpiSceneItem at={sceneAt === undefined ? -1 : sceneAt - 0.05} from="fade">
-          <p
-            className={`pb-3 font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] sm:text-[13px] ${
-              dark ? 'text-rxpi-night-muted' : 'text-rxpi-muted'
-            }`}
-          >
-            {title}
-          </p>
+          <p className={`pb-3 text-sm font-medium sm:text-[15px] ${dark ? 'text-rxpi-night-muted' : 'text-rxpi-muted'}`}>{title}</p>
         </RxpiSceneItem>
       )}
       {/* The top rule draws across just before the first row */}
@@ -49,17 +43,11 @@ export default function RxpiSpecTable({ title, specs, tone = 'light', sceneAt }:
               dark ? 'border-rxpi-night-line' : 'border-rxpi-line'
             }`}
           >
-            <dt
-              className={`font-plex-mono text-[11.5px] font-medium uppercase leading-5 tracking-[0.12em] sm:text-xs ${
-                dark ? 'text-rxpi-night-muted' : 'text-rxpi-muted'
-              }`}
-            >
-              {spec.label}
-            </dt>
+            <dt className={`text-sm leading-6 ${dark ? 'text-rxpi-night-muted' : 'text-rxpi-muted'}`}>{spec.label}</dt>
             <dd className={`text-rx-body leading-snug ${dark ? 'text-rxpi-night-fg' : 'text-rxpi-ink'}`}>
               {spec.value}
               {spec.alt && (
-                <span className={`ml-2 font-plex-mono text-[0.8em] ${dark ? 'text-rxpi-night-muted' : 'text-rxpi-muted'}`}>{spec.alt}</span>
+                <span className={`ml-2 text-[0.85em] tabular-nums ${dark ? 'text-rxpi-night-muted' : 'text-rxpi-muted'}`}>{spec.alt}</span>
               )}
             </dd>
           </RxpiSceneItem>

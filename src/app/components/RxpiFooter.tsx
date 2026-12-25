@@ -39,11 +39,7 @@ const socials = [
   { href: 'https://discord.gg/Y8uVhAqGsQ', label: 'Discord', icon: faDiscord },
 ];
 
-type Props = {
-  showTagline?: boolean;
-};
-
-export default function RxpiFooter({ showTagline = true }: Props) {
+export default function RxpiFooter() {
   const linkClass =
     'inline-flex min-h-11 items-center text-sm text-rxpi-night-fg/85 transition-colors duration-150 hover:text-rxpi-night-fg focus:outline-none focus-visible:underline';
 
@@ -60,15 +56,12 @@ export default function RxpiFooter({ showTagline = true }: Props) {
               className="h-auto w-[min(78vw,26rem)]"
             />
           </Link>
-          {showTagline && (
-            <p className="mt-6 font-plex-mono text-sm font-medium uppercase italic tracking-[-0.01em] text-rxpi-night-fg">Aim higher.</p>
-          )}
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
           {columns.map((column) => (
             <div key={column.title} className={column.title === 'Society' ? 'col-span-2 sm:col-span-1' : ''}>
-              <p className="font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-rxpi-night-muted">{column.title}</p>
+              <p className="text-sm font-medium text-rxpi-night-muted">{column.title}</p>
               <ul className="mt-2">
                 {column.links.map((link) => (
                   <li key={link.href}>
@@ -91,9 +84,7 @@ export default function RxpiFooter({ showTagline = true }: Props) {
 
       <div className="border-t border-rxpi-night-line">
         <div className="rx-container flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-plex-mono text-xs uppercase tracking-[0.12em] text-rxpi-night-muted">
-            © 2026 RXPI · A Rensselaer Spaceflight Society team · Troy, NY
-          </p>
+          <p className="text-sm text-rxpi-night-muted">© 2026 RXPI, a Rensselaer Spaceflight Society team in Troy, New York</p>
           <ul className="-ml-3 flex items-center sm:ml-0 sm:-mr-3">
             {socials.map((social) => (
               <li key={social.label}>

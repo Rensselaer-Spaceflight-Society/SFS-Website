@@ -1,0 +1,14 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# 3D models for the Altair section on /rocket/aquila
+AddType model/gltf-binary .glb
+
+# Compress text and model files where the server allows it. AddOutputFilterByType comes from mod_filter, and
+# Apache refuses the whole file (a 500 on every page) if it sees the directive without that module.
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml model/gltf-binary
+  </IfModule>
+</IfModule>

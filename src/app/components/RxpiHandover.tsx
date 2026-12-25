@@ -5,12 +5,12 @@ import Image from 'next/image';
 import { MotionValue, motion, useTransform } from 'framer-motion';
 
 // How the next pinned stage takes the screen from the one before it. Each is drawn from the Flight Log
-// sheet: square edges, brand red rules, registration marks and mono labels.
+// sheet: square edges and brand red rules.
 // plotter: a red plotter rule with a ruler edge sweeps up and draws the next stage in behind it
 // aperture: a viewfinder with red corner brackets opens from the centre on a crosshair
 // columns: the next stage rises in six grid columns, each led by a red cap
 // shutter: two red rules part from the centre line
-// slate: a full red title sheet with the section number crosses the screen (numbered sections)
+// slate: a full red title sheet with the section name crosses the screen (the start of a major section)
 export type SceneTransition = 'plotter' | 'aperture' | 'columns' | 'shutter' | 'slate';
 
 const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1);
@@ -92,7 +92,7 @@ export default function RxpiHandover({ reveal, kind, label }: Props) {
   );
 }
 
-const chip = 'whitespace-nowrap bg-rxpi-red px-3 py-1.5 font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-white';
+const chip = 'whitespace-nowrap bg-rxpi-red px-3 py-1.5 text-sm font-medium text-white';
 
 function Plotter({ reveal, label }: { reveal: MotionValue<number>; label?: string }) {
   const top = useTransform(reveal, (r) => `${(1 - ease(r)) * 100}%`);
@@ -101,7 +101,7 @@ function Plotter({ reveal, label }: { reveal: MotionValue<number>; label?: strin
       <div className="absolute inset-x-0 bottom-1 h-3 bg-[repeating-linear-gradient(to_right,var(--color-rxpi-red)_0_1px,transparent_1px_32px)]" />
       <div className="absolute inset-x-0 bottom-0 h-1 bg-[repeating-linear-gradient(to_right,var(--color-rxpi-red)_0_1px,transparent_1px_8px)]" />
       <div className="absolute inset-x-0 top-0 h-2 -translate-y-1/2 bg-rxpi-red" />
-      {label && <span className={`${chip} absolute bottom-6 right-[max(var(--rx-gutter),calc((100%-var(--rx-max))/2+var(--rx-gutter)))]`}>▲ {label}</span>}
+      {label && <span className={`${chip} absolute bottom-6 right-[max(var(--rx-gutter),calc((100%-var(--rx-max))/2+var(--rx-gutter)))]`}>{label}</span>}
     </motion.div>
   );
 }
@@ -177,36 +177,13 @@ function Shutter({ reveal, label }: { reveal: MotionValue<number>; label?: strin
 function Slate({ reveal, label }: { reveal: MotionValue<number>; label?: string }) {
   const clipPath = useTransform(reveal, (r) => `inset(${(1 - slateIn(r)) * 100}% 0% ${slateOut(r) * 100}% 0%)`);
   const y = useTransform(reveal, [0, SLATE_IN, SLATE_OUT, 1], [120, 0, 0, -120]);
-  const [number, ...rest] = (label ?? '').split(' · ');
-  const name = rest.join(' · ');
-  const mark = (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M8 0v16M0 8h16" />
-    </svg>
-  );
 
   return (
     <motion.div className="absolute inset-0 bg-rxpi-red text-white" style={{ clipPath }}>
-      <div className="absolute inset-6 text-white/60 sm:inset-8">
-        <span className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2">{mark}</span>
-        <span className="absolute right-0 top-0 translate-x-1/2 -translate-y-1/2">{mark}</span>
-        <span className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2">{mark}</span>
-        <span className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2">{mark}</span>
-      </div>
       <motion.div className="rx-container flex h-full flex-col justify-center" style={{ y }}>
         <Image src="/logos/rxpi_mark_white.png" alt="" width={56} height={56} className="h-12 w-12" />
-        {name ? (
-          <>
-            <p className="mt-10 font-plex-mono text-[clamp(5rem,14vw,13rem)] font-semibold leading-[0.85] tracking-[-0.04em]">{number}</p>
-            <p className="mt-6 text-balance text-[clamp(2.5rem,6vw,5.5rem)] font-semibold leading-none tracking-[-0.03em]">{name}</p>
-          </>
-        ) : (
-          <p className="mt-10 text-balance text-[clamp(2.5rem,6vw,5.5rem)] font-semibold leading-none tracking-[-0.03em]">{label}</p>
-        )}
-        <div className="mt-12 flex items-center justify-between border-t border-white/50 pt-4 font-plex-mono text-xs font-semibold uppercase tracking-[0.14em] text-white/80">
-          <span>RXPI · RPI Experimental Propulsion Initiative</span>
-          <span>Aim higher</span>
-        </div>
+        <p className="mt-10 max-w-[14ch] text-balance text-[clamp(3.5rem,10vw,9rem)] font-semibold leading-[0.92] tracking-[-0.035em]">{label}</p>
+        <p className="mt-12 border-t border-white/50 pt-4 text-sm font-medium text-white/85">RPI Experimental Propulsion Initiative</p>
       </motion.div>
     </motion.div>
   );

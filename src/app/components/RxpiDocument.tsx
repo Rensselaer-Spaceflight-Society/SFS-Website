@@ -45,7 +45,7 @@ export default function RxpiDocument({ title, meta, description, src, cover, cov
 
   return (
     <div className="border border-rxpi-line bg-rxpi-raised">
-      <div className="flex flex-col gap-6 p-5 sm:flex-row sm:items-center sm:p-6">
+      <div className="flex flex-col gap-6 p-5 sm:flex-row sm:items-center sm:p-6 snug:sm:py-5 compact:sm:py-4">
         {cover && (
           <RxpiSceneItem at={at(0)} from={sceneAt === undefined ? 'fade' : 'wipe'} className="flex-none">
             <a
@@ -63,11 +63,11 @@ export default function RxpiDocument({ title, meta, description, src, cover, cov
         )}
         <div className="min-w-0 flex-1">
           <RxpiSceneItem at={at(0.06)} from={sceneAt === undefined ? 'fade' : 'up'}>
-            {meta && <p className="font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-muted sm:text-xs">{meta}</p>}
-            <p className="mt-2 text-rx-h3 font-semibold tracking-[-0.01em] text-rxpi-ink">{title}</p>
-            {description && <p className="mt-3 max-w-[40rem] text-pretty text-rx-body text-rxpi-muted">{description}</p>}
+            {meta && <p className="text-sm text-rxpi-muted">{meta}</p>}
+            <p className="mt-2 text-rx-h3 font-semibold tracking-[-0.01em] text-rxpi-ink compact:mt-1">{title}</p>
+            {description && <p className="mt-3 max-w-[40rem] text-pretty text-rx-body text-rxpi-muted snug:mt-2">{description}</p>}
           </RxpiSceneItem>
-          <RxpiSceneItem at={at(0.25)} from={sceneAt === undefined ? 'fade' : 'fall'} className="mt-5 flex flex-wrap gap-2">
+          <RxpiSceneItem at={at(0.25)} from={sceneAt === undefined ? 'fade' : 'fall'} className="mt-5 flex flex-wrap gap-2 snug:mt-4">
             <a href={src} target="_blank" rel="noopener noreferrer" className={actionClass}>
               Open PDF
               <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -87,9 +87,8 @@ export default function RxpiDocument({ title, meta, description, src, cover, cov
             type="button"
             onClick={openPreview}
             aria-haspopup="dialog"
-            className="flex min-h-11 w-full items-center gap-2 px-6 font-plex-mono text-xs font-semibold uppercase tracking-[0.12em] text-rxpi-muted transition-colors duration-150 hover:text-rxpi-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rxpi-red"
+            className="flex min-h-11 w-full items-center gap-2 px-6 text-sm font-medium text-rxpi-muted transition-colors duration-150 hover:text-rxpi-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rxpi-red"
           >
-            <span aria-hidden>▸</span>
             Preview the PDF
           </button>
         </div>
@@ -107,7 +106,7 @@ export default function RxpiDocument({ title, meta, description, src, cover, cov
       >
         <div className="flex h-full flex-col">
           <div className="flex flex-none items-center justify-between gap-4 border-b border-rxpi-night-line py-1.5 pl-5 pr-1.5">
-            <p className="min-w-0 truncate font-plex-mono text-xs font-semibold uppercase tracking-[0.12em]">{title}</p>
+            <p className="min-w-0 truncate text-sm font-medium">{title}</p>
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
@@ -135,7 +134,7 @@ export default function RxpiDocument({ title, meta, description, src, cover, cov
               href={src}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 px-4 font-plex-mono text-xs font-semibold uppercase tracking-[0.12em] text-rxpi-night-fg transition-colors duration-150 hover:bg-rxpi-night-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rxpi-red"
+              className="inline-flex min-h-11 items-center gap-2 px-4 text-sm font-medium text-rxpi-night-fg transition-colors duration-150 hover:bg-rxpi-night-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rxpi-red"
             >
               Open in new tab
               <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -143,7 +142,7 @@ export default function RxpiDocument({ title, meta, description, src, cover, cov
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              className="inline-flex min-h-11 items-center gap-2 px-4 font-plex-mono text-xs font-semibold uppercase tracking-[0.12em] text-rxpi-night-fg transition-colors duration-150 hover:bg-rxpi-night-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rxpi-red"
+              className="inline-flex min-h-11 items-center gap-2 px-4 text-sm font-medium text-rxpi-night-fg transition-colors duration-150 hover:bg-rxpi-night-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-rxpi-red"
             >
               Close preview
               <X className="h-4 w-4" aria-hidden />

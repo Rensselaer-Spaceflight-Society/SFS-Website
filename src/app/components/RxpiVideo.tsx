@@ -34,7 +34,7 @@ export default function RxpiVideo({ title, meta, src, embedUrl, poster }: Props)
       </div>
       <figcaption className="flex flex-col gap-1 border-t border-rxpi-night-line px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-5">
         <span className="text-sm font-medium text-rxpi-night-fg">{title}</span>
-        {meta && <span className="font-plex-mono text-[11.5px] uppercase tracking-[0.12em] text-rxpi-night-muted">{meta}</span>}
+        {meta && <span className="text-sm text-rxpi-night-muted">{meta}</span>}
       </figcaption>
     </figure>
   );
