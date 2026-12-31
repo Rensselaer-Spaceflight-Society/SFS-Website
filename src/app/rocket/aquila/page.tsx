@@ -355,23 +355,36 @@ export default function Aquila() {
         </RxpiScene>
 
         <RxpiScene length={0.7} until={0.3} className="bg-rxpi-night text-rxpi-night-fg">
-          <div className="rx-container grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
+          <div className="rx-container grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-10 xl:grid-cols-[minmax(0,11fr)_minmax(0,13fr)] xl:gap-14">
             <RxpiSpecTable title="Altair Specifications" specs={altairSpecs} tone="dark" sceneAt={-0.4} />
 
             <div>
-              <RxpiSceneItem as="figure" at={-0.1} from="wipe">
-                <Image
-                  src="/rocket/aquila/altair_plume_mach.jpg"
-                  alt="Simulated Altair exhaust plume colored by Mach number, showing a train of shock diamonds"
-                  width={2400}
-                  height={688}
-                  sizes="(min-width: 1024px) 35vw, 100vw"
-                  className="h-auto w-full"
-                />
-                <figcaption className="mt-2 text-sm text-rxpi-night-muted">
-                  Simulated exhaust plume at 0.80 bar ambient pressure, colored by Mach number. Solver written by Max Slavik.
-                </figcaption>
-              </RxpiSceneItem>
+              <div className="grid gap-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-end lg:gap-6">
+                <RxpiSceneItem as="figure" at={-0.1} from="wipe">
+                  <Image
+                    src="/rocket/aquila/altair_plume_mach.jpg"
+                    alt="Simulated Altair exhaust plume colored by Mach number, showing a train of shock diamonds"
+                    width={2400}
+                    height={688}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 60vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                  <figcaption className="mt-2 text-sm text-rxpi-night-muted">
+                    Simulated exhaust plume at 0.80 bar ambient pressure, colored by Mach number. Solver written by Max Slavik.
+                  </figcaption>
+                </RxpiSceneItem>
+                <RxpiSceneItem as="figure" at={0} from="wipe">
+                  <Image
+                    src="/rocket/aquila/altair_injector_lowlight.jpg"
+                    alt="Altair's injector in low light, with the copper pintle lit from one side"
+                    width={2000}
+                    height={2000}
+                    sizes="(min-width: 1024px) 20vw, (min-width: 768px) 40vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                  <figcaption className="mt-2 text-sm text-rxpi-night-muted">The copper pintle that injects Altair&apos;s propellants.</figcaption>
+                </RxpiSceneItem>
+              </div>
               <div className="mt-8 grid gap-px border-y border-rxpi-night-line bg-rxpi-night-line md:grid-cols-2 lg:grid-cols-1 compact:mt-5">
                 {altairNotes.map((item, i) => (
                   <div key={item.title} className="bg-rxpi-night py-5 md:px-6 md:first:pl-0 lg:px-0 compact:py-3">
@@ -463,17 +476,31 @@ export default function Aquila() {
                   </RxpiSceneItem>
                 ))}
               </dl>
-              <RxpiSceneItem as="figure" at={0.12} from="wipe" className="mx-auto w-full max-w-[min(100%,calc((100svh-24rem)*1167/960))]">
-                <Image
-                  src="/rocket/aquila/sfts_thrust_stand.jpg"
-                  alt="Render of the SFTS thrust stand: a horizontal engine mount on a steel truss frame"
-                  width={1167}
-                  height={960}
-                  sizes="(min-width: 1024px) 30vw, 100vw"
-                  className="h-auto w-full"
-                />
-                <figcaption className="mt-2 text-sm text-rxpi-muted">The SFTS thrust stand for Altair&apos;s hot fires.</figcaption>
-              </RxpiSceneItem>
+              {/* Both figures share one width, sized so the pair fits the pinned stage */}
+              <div className="mx-auto grid w-full gap-8 md:max-lg:grid-cols-2 md:max-lg:items-end lg:max-w-[min(100%,calc((100svh-22rem)*2/3))] lg:gap-4">
+                <RxpiSceneItem as="figure" at={0.12} from="wipe">
+                  <Image
+                    src="/rocket/aquila/sfts_thrust_stand.jpg"
+                    alt="Render of the SFTS thrust stand: a horizontal engine mount on a steel truss frame"
+                    width={1167}
+                    height={960}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                  <figcaption className="mt-2 text-sm text-rxpi-muted">The SFTS thrust stand for Altair&apos;s hot fires.</figcaption>
+                </RxpiSceneItem>
+                <RxpiSceneItem as="figure" at={0.2} from="wipe">
+                  <Image
+                    src="/rocket/aquila/altair_injector_front.jpg"
+                    alt="Machined aluminum manifold with a scalloped bolt flange, and a copper pintle with four rows of small holes standing at its center"
+                    width={2000}
+                    height={1333}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                  <figcaption className="mt-2 text-sm text-rxpi-muted">Altair&apos;s injector: the copper pintle in its aluminum manifold.</figcaption>
+                </RxpiSceneItem>
+              </div>
             </div>
           </div>
         </RxpiScene>
