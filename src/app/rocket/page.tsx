@@ -132,7 +132,7 @@ const labPhotos: ReelPhoto[] = [
     src: "/rocket/lab/lab_injector_plate.jpg",
     width: 1333,
     height: 2000,
-    alt: "Gloved hands holding a drilled injector plate in front of a chalkboard of equations",
+    alt: "A drilled injector plate in front of a chalkboard of equations",
   },
   {
     src: "/rocket/lab/lab_stand_wiring_1.jpg",
