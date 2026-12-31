@@ -132,7 +132,7 @@ const labPhotos: ReelPhoto[] = [
     src: "/rocket/lab/lab_injector_plate.jpg",
     width: 1333,
     height: 2000,
-    alt: "Gloved hands holding a drilled injector plate in front of a chalkboard of equations",
+    alt: "A drilled injector plate in front of a chalkboard of equations",
   },
   {
     src: "/rocket/lab/lab_stand_wiring_1.jpg",
@@ -315,7 +315,7 @@ function AquilaRender() {
   return (
     <motion.div
       style={{ scale }}
-      className="relative mx-auto aspect-[1514/810] w-full max-w-[min(100%,calc((100svh-14rem)*1514/810))] border border-rxpi-night-line short:max-w-[24rem]"
+      className="relative mx-auto aspect-[1514/810] w-full border border-rxpi-night-line lg:max-w-[min(100%,calc((100svh-14rem)*0.55*1514/810))] lg:compact:max-w-[min(100%,calc((100svh-11rem)*0.55*1514/810))] short:max-w-[24rem]"
     >
       <Image
         src="/rocket/aquila/altair_exploded_cdr.jpg"
@@ -460,9 +460,27 @@ export default function Rocket() {
             </div>
 
             <div className="relative order-1 lg:order-2">
-              <div className="relative mx-auto w-full max-w-[60rem] px-[var(--rx-gutter)] pb-6 pt-14 lg:px-12 lg:py-14">
+              <div className="relative mx-auto w-full max-w-[60rem] px-[var(--rx-gutter)] pb-6 pt-14 lg:px-12 lg:py-14 lg:compact:py-8">
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_40%_at_50%_78%,rgba(255,255,255,0.08),transparent_70%)]" aria-hidden />
-                <AquilaRender />
+                <div className="relative grid gap-6 md:max-lg:grid-cols-[minmax(0,1514fr)_minmax(0,1215fr)] md:max-lg:items-start">
+                  <AquilaRender />
+                  <RxpiSceneItem
+                    as="figure"
+                    at={0.1}
+                    from="wipe"
+                    className="mx-auto w-full lg:max-w-[min(100%,calc((100svh-14rem)*0.42*3/2))] lg:compact:max-w-[min(100%,calc((100svh-11rem)*0.42*3/2))] short:max-w-[24rem]"
+                  >
+                    <Image
+                      src="/rocket/aquila/altair_injector_inlet.jpg"
+                      alt="Back of Altair's aluminum injector manifold, with the pintle closeout and its threaded inlet at the center"
+                      width={2000}
+                      height={1333}
+                      sizes="(min-width: 1024px) 35vw, (min-width: 768px) 45vw, 100vw"
+                      className="h-auto w-full"
+                    />
+                    <figcaption className="mt-2 text-sm text-rxpi-night-muted">The inlet side of Altair&apos;s injector.</figcaption>
+                  </RxpiSceneItem>
+                </div>
               </div>
             </div>
           </div>
